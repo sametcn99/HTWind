@@ -220,7 +220,7 @@
 		"download": "Windows 版をダウンロード",
 		"otherDownloads": "その他のダウンロード",
 		"eyebrow": "Windows 用オープンソースウィジェット",
-		"heroHeading": "便利なツールを、\nデスクトップに。",
+		"heroHeading": "デスクトップを、\n自分らしく。",
 		"heroDescription": "時計、システム情報、ショートカット。ウィジェットを選んで必要な場所に置いたら、作業に戻れます。",
 		"appHeading": "いつもの道具を、手元に。",
 		"appDescription": "ウィジェットを追加。自分好みに調整。すぐ使える場所に。",
@@ -238,6 +238,12 @@
 		"zoomIn": "拡大",
 		"zoomOut": "縮小",
 		"resetZoom": "ズームをリセット",
-		"backToTop": "ページの先頭へ"
+		"backToTop": "ページの先頭へ",
+		"navWidgets": "ウィジェット",
+		"drag": "ドラッグしてウィジェットを配置",
+		"resetLayout": "配置をリセット",
+		"play": "再生",
+		"pause": "一時停止",
+		"weather": "晴れ時々曇り"
 	}
 }

@@ -7,6 +7,7 @@ import {
 	SUPPORT_URL,
 } from "../../config/constants";
 import { useLocale } from "../../i18n/LocaleContext";
+import { Brand } from "./Banner";
 
 export function Footer() {
 	const { messages } = useLocale();
@@ -58,9 +59,7 @@ export function Footer() {
 					</a>
 				</div>
 				<div className="footer-bottom">
-					<a className="wordmark" href="#top">
-						HTWind<span aria-hidden="true">.</span>
-					</a>
+					<Brand />
 					<span>© {new Date().getFullYear()} sametcn99 · GPL-3.0</span>
 					<a href="#top" aria-label={messages.design.backToTop}>
 						↑

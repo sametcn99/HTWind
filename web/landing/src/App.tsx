@@ -115,7 +115,6 @@ function App() {
 						releaseDate={releaseDate}
 						latestReleaseUrl={latestRelease?.html_url}
 						latestAssets={latestAssets}
-						onSelectImage={setSelectedImage}
 					/>
 					<ProductFacts />
 					<AppShowcase onSelectImage={setSelectedImage} />

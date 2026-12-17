@@ -220,7 +220,7 @@
 		"download": "Descargar para Windows",
 		"otherDownloads": "Más descargas",
 		"eyebrow": "Widgets de código abierto para Windows",
-		"heroHeading": "Herramientas útiles.\nEn tu escritorio.",
+		"heroHeading": "Tu escritorio,\na tu manera.",
 		"heroDescription": "Relojes, datos del sistema y accesos directos. Elige un widget, colócalo donde lo necesites y sigue con lo tuyo.",
 		"appHeading": "Lo cotidiano, a mano.",
 		"appDescription": "Añade un widget. Hazlo tuyo. Tenlo cerca.",
@@ -238,6 +238,12 @@
 		"zoomIn": "Acercar",
 		"zoomOut": "Alejar",
 		"resetZoom": "Restablecer zoom",
-		"backToTop": "Volver arriba"
+		"backToTop": "Volver arriba",
+		"navWidgets": "Widgets",
+		"drag": "Arrastra los widgets para moverlos",
+		"resetLayout": "Restablecer diseño",
+		"play": "Reproducir",
+		"pause": "Pausa",
+		"weather": "Algo nublado"
 	}
 }

@@ -220,7 +220,7 @@
 		"download": "Pobierz dla Windows",
 		"otherDownloads": "Inne pliki",
 		"eyebrow": "Widżety open source dla Windows",
-		"heroHeading": "Przydatne narzędzia.\nNa Twoim pulpicie.",
+		"heroHeading": "Twój pulpit,\npo twojemu.",
 		"heroDescription": "Zegary, statystyki systemu i skróty. Wybierz widżet, umieść go tam, gdzie potrzebujesz, i wróć do pracy.",
 		"appHeading": "Codzienne narzędzia pod ręką.",
 		"appDescription": "Dodaj widżet. Dostosuj go. Miej go blisko.",
@@ -238,6 +238,12 @@
 		"zoomIn": "Powiększ",
 		"zoomOut": "Pomniejsz",
 		"resetZoom": "Zresetuj powiększenie",
-		"backToTop": "Wróć na górę"
+		"backToTop": "Wróć na górę",
+		"navWidgets": "Widżety",
+		"drag": "Przeciągnij widżety, aby je ułożyć",
+		"resetLayout": "Przywróć układ",
+		"play": "Odtwórz",
+		"pause": "Wstrzymaj",
+		"weather": "Małe zachmurzenie"
 	}
 }

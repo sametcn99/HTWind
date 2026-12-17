@@ -220,7 +220,7 @@
 		"download": "Downloaden voor Windows",
 		"otherDownloads": "Meer downloads",
 		"eyebrow": "Opensourcewidgets voor Windows",
-		"heroHeading": "Handige tools.\nOp je bureaublad.",
+		"heroHeading": "Je bureaublad,\njouw stijl.",
 		"heroDescription": "Klokken, systeemgegevens en snelkoppelingen. Kies een widget, zet hem neer en ga verder met je werk.",
 		"appHeading": "Voor de dagelijkse dingen.",
 		"appDescription": "Voeg een widget toe. Pas hem aan. Houd hem bij de hand.",
@@ -238,6 +238,12 @@
 		"zoomIn": "Inzoomen",
 		"zoomOut": "Uitzoomen",
 		"resetZoom": "Zoom herstellen",
-		"backToTop": "Terug naar boven"
+		"backToTop": "Terug naar boven",
+		"navWidgets": "Widgets",
+		"drag": "Versleep de widgets",
+		"resetLayout": "Indeling herstellen",
+		"play": "Afspelen",
+		"pause": "Pauzeren",
+		"weather": "Licht bewolkt"
 	}
 }

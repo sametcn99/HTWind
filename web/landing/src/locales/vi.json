@@ -220,7 +220,7 @@
 		"download": "Tải cho Windows",
 		"otherDownloads": "Bản tải khác",
 		"eyebrow": "Tiện ích mã nguồn mở cho Windows",
-		"heroHeading": "Công cụ hữu ích.\nNgay trên màn hình.",
+		"heroHeading": "Màn hình của bạn,\nphong cách của bạn.",
 		"heroDescription": "Đồng hồ, thông số hệ thống và lối tắt. Chọn tiện ích, đặt ở nơi cần rồi tiếp tục công việc.",
 		"appHeading": "Những thứ hằng ngày, trong tầm tay.",
 		"appDescription": "Thêm tiện ích. Tùy chỉnh. Đặt ngay bên cạnh.",
@@ -238,6 +238,12 @@
 		"zoomIn": "Phóng to",
 		"zoomOut": "Thu nhỏ",
 		"resetZoom": "Đặt lại mức thu phóng",
-		"backToTop": "Về đầu trang"
+		"backToTop": "Về đầu trang",
+		"navWidgets": "Tiện ích",
+		"drag": "Kéo để sắp xếp tiện ích",
+		"resetLayout": "Đặt lại bố cục",
+		"play": "Phát",
+		"pause": "Tạm dừng",
+		"weather": "Ít mây"
 	}
 }

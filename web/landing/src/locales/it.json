@@ -220,7 +220,7 @@
 		"download": "Scarica per Windows",
 		"otherDownloads": "Altri download",
 		"eyebrow": "Widget open source per Windows",
-		"heroHeading": "Strumenti utili.\nSul tuo desktop.",
+		"heroHeading": "Il tuo desktop,\na modo tuo.",
 		"heroDescription": "Orologi, dati di sistema e scorciatoie. Scegli un widget, posizionalo e torna al tuo lavoro.",
 		"appHeading": "Il quotidiano, a portata di mano.",
 		"appDescription": "Aggiungi un widget. Personalizzalo. Tienilo vicino.",
@@ -238,6 +238,12 @@
 		"zoomIn": "Ingrandisci",
 		"zoomOut": "Riduci",
 		"resetZoom": "Reimposta zoom",
-		"backToTop": "Torna in alto"
+		"backToTop": "Torna in alto",
+		"navWidgets": "Widget",
+		"drag": "Trascina i widget per spostarli",
+		"resetLayout": "Ripristina",
+		"play": "Riproduci",
+		"pause": "Pausa",
+		"weather": "Poco nuvoloso"
 	}
 }

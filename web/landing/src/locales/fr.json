@@ -220,7 +220,7 @@
 		"download": "Télécharger pour Windows",
 		"otherDownloads": "Autres téléchargements",
 		"eyebrow": "Widgets open source pour Windows",
-		"heroHeading": "Des outils utiles.\nSur votre bureau.",
+		"heroHeading": "Votre bureau,\nà votre façon.",
 		"heroDescription": "Horloges, statistiques système et raccourcis. Choisissez un widget, placez-le et reprenez votre activité.",
 		"appHeading": "Les outils du quotidien.",
 		"appDescription": "Ajoutez un widget. Personnalisez-le. Gardez-le à portée de main.",
@@ -238,6 +238,12 @@
 		"zoomIn": "Agrandir",
 		"zoomOut": "Réduire",
 		"resetZoom": "Réinitialiser le zoom",
-		"backToTop": "Retour en haut"
+		"backToTop": "Retour en haut",
+		"navWidgets": "Widgets",
+		"drag": "Faites glisser les widgets",
+		"resetLayout": "Réinitialiser",
+		"play": "Lire",
+		"pause": "Pause",
+		"weather": "Peu nuageux"
 	}
 }

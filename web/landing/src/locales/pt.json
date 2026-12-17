@@ -220,7 +220,7 @@
 		"download": "Baixar para Windows",
 		"otherDownloads": "Outros downloads",
 		"eyebrow": "Widgets de código aberto para Windows",
-		"heroHeading": "Ferramentas úteis.\nNa sua área de trabalho.",
+		"heroHeading": "Seu desktop,\ndo seu jeito.",
 		"heroDescription": "Relógios, dados do sistema e atalhos. Escolha um widget, coloque onde precisar e continue o que estava fazendo.",
 		"appHeading": "O dia a dia, por perto.",
 		"appDescription": "Adicione um widget. Personalize. Mantenha por perto.",
@@ -238,6 +238,12 @@
 		"zoomIn": "Ampliar",
 		"zoomOut": "Reduzir",
 		"resetZoom": "Redefinir zoom",
-		"backToTop": "Voltar ao topo"
+		"backToTop": "Voltar ao topo",
+		"navWidgets": "Widgets",
+		"drag": "Arraste os widgets para reorganizar",
+		"resetLayout": "Restaurar layout",
+		"play": "Reproduzir",
+		"pause": "Pausar",
+		"weather": "Poucas nuvens"
 	}
 }

@@ -220,7 +220,7 @@
 		"download": "下载 Windows 版",
 		"otherDownloads": "更多下载",
 		"eyebrow": "适用于 Windows 的开源小组件",
-		"heroHeading": "实用工具。\n就在桌面上。",
+		"heroHeading": "你的桌面，\n你的风格。",
 		"heroDescription": "时钟、系统数据和快捷方式。选一个小组件，放在需要的位置，然后继续手头的事。",
 		"appHeading": "日常所需，触手可及。",
 		"appDescription": "添加小组件，按需调整，随时使用。",
@@ -238,6 +238,12 @@
 		"zoomIn": "放大",
 		"zoomOut": "缩小",
 		"resetZoom": "重置缩放",
-		"backToTop": "返回顶部"
+		"backToTop": "返回顶部",
+		"navWidgets": "小组件",
+		"drag": "拖动小组件调整布局",
+		"resetLayout": "重置布局",
+		"play": "播放",
+		"pause": "暂停",
+		"weather": "多云"
 	}
 }

@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react";
 import { useId } from "react";
 import { RELEASES_URL } from "../../config/constants";
 import type { GitHubReleaseAsset } from "../../config/types";
@@ -41,20 +42,30 @@ export function DownloadMenu({
 					target="_blank"
 					rel="noopener noreferrer"
 				>
+					<svg
+						width="17"
+						height="17"
+						viewBox="0 0 17 17"
+						fill="currentColor"
+						aria-hidden="true"
+						focusable="false"
+					>
+						<path d="M0 0h8v8H0zM9 0h8v8H9zM0 9h8v8H0zM9 9h8v8H9z" />
+					</svg>
 					{messages.design.download}
-					<span aria-hidden="true">↓</span>
 				</a>
 				<button
 					className="download-toggle"
 					type="button"
 					ref={triggerRef}
 					aria-expanded={isOpen}
+					aria-label={messages.design.otherDownloads}
+					title={messages.design.otherDownloads}
 					aria-controls={menuId}
 					disabled={isLoadingRelease || assets.length === 0}
 					onClick={toggle}
 				>
-					{messages.design.otherDownloads}
-					<span aria-hidden="true">⌄</span>
+					<ChevronDown size={17} />
 				</button>
 			</div>
 			{isOpen && assets.length > 0 && (

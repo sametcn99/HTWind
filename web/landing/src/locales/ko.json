@@ -220,7 +220,7 @@
 		"download": "Windows용 다운로드",
 		"otherDownloads": "다른 다운로드",
 		"eyebrow": "Windows용 오픈 소스 위젯",
-		"heroHeading": "유용한 도구를,\n바탕 화면에.",
+		"heroHeading": "내 데스크톱을\n내 스타일로.",
 		"heroDescription": "시계, 시스템 정보, 바로가기. 위젯을 골라 필요한 곳에 놓고 하던 일을 계속하세요.",
 		"appHeading": "매일 쓰는 도구를 가까이에.",
 		"appDescription": "위젯을 추가하고, 원하는 대로 바꾸고, 곁에 두세요.",
@@ -238,6 +238,12 @@
 		"zoomIn": "확대",
 		"zoomOut": "축소",
 		"resetZoom": "확대/축소 초기화",
-		"backToTop": "맨 위로"
+		"backToTop": "맨 위로",
+		"navWidgets": "위젯",
+		"drag": "드래그하여 위젯 배치",
+		"resetLayout": "배치 초기화",
+		"play": "재생",
+		"pause": "일시 정지",
+		"weather": "구름 조금"
 	}
 }

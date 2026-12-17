@@ -220,7 +220,7 @@
 		"download": "Unduh untuk Windows",
 		"otherDownloads": "Unduhan lain",
 		"eyebrow": "Widget sumber terbuka untuk Windows",
-		"heroHeading": "Alat yang berguna.\nDi desktop Anda.",
+		"heroHeading": "Desktop Anda,\ngaya Anda.",
 		"heroDescription": "Jam, statistik sistem, dan pintasan. Pilih widget, letakkan di tempat yang dibutuhkan, lalu lanjutkan pekerjaan.",
 		"appHeading": "Kebutuhan sehari-hari, dekat Anda.",
 		"appDescription": "Tambahkan widget. Sesuaikan. Simpan di dekat Anda.",
@@ -238,6 +238,12 @@
 		"zoomIn": "Perbesar",
 		"zoomOut": "Perkecil",
 		"resetZoom": "Atur ulang zoom",
-		"backToTop": "Kembali ke atas"
+		"backToTop": "Kembali ke atas",
+		"navWidgets": "Widget",
+		"drag": "Seret widget untuk mengatur posisi",
+		"resetLayout": "Atur ulang",
+		"play": "Putar",
+		"pause": "Jeda",
+		"weather": "Berawan"
 	}
 }

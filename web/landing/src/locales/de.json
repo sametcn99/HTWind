@@ -220,7 +220,7 @@
 		"download": "Für Windows herunterladen",
 		"otherDownloads": "Weitere Downloads",
 		"eyebrow": "Open-Source-Widgets für Windows",
-		"heroHeading": "Nützliche Werkzeuge.\nDirekt auf dem Desktop.",
+		"heroHeading": "Dein Desktop,\ndein Stil.",
 		"heroDescription": "Uhren, Systemwerte und Verknüpfungen. Wähle ein Widget, platziere es und arbeite weiter.",
 		"appHeading": "Alles für den Alltag.",
 		"appDescription": "Widget hinzufügen, anpassen und griffbereit halten.",
@@ -238,6 +238,12 @@
 		"zoomIn": "Vergrößern",
 		"zoomOut": "Verkleinern",
 		"resetZoom": "Zoom zurücksetzen",
-		"backToTop": "Nach oben"
+		"backToTop": "Nach oben",
+		"navWidgets": "Widgets",
+		"drag": "Widgets zum Anordnen ziehen",
+		"resetLayout": "Layout zurücksetzen",
+		"play": "Abspielen",
+		"pause": "Pause",
+		"weather": "Teils bewölkt"
 	}
 }

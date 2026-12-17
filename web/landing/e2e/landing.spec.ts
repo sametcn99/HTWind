@@ -147,7 +147,7 @@ test.describe("HTWind landing site", () => {
 
 		const h1 = page.locator("h1");
 		await expect(h1).toHaveCount(1);
-		await expect(h1).toContainText(/Useful tools\.\s+Right on your desktop\./i);
+		await expect(h1).toContainText(/Your desktop,\s+your way\./i);
 		await expect(page).toHaveTitle(/HTWind/);
 	});
 
@@ -346,5 +346,56 @@ test.describe("HTWind landing site", () => {
 		await expect(firstItem).toHaveAttribute("open", "");
 		await expect(firstItem.locator("p")).toBeVisible();
 		await expect(firstItem.locator("p")).not.toBeEmpty();
+	});
+});
+
+test.describe("Interactive preview", () => {
+	test.beforeEach(async ({ page }) => {
+		await stubGitHubRelease(page);
+		await page.emulateMedia({ reducedMotion: "reduce" });
+		await page.goto("/en/");
+		await page.locator(".version").waitFor();
+		await page.evaluate(() => document.fonts.ready);
+	});
+	test("move widgets with the pointer and keyboard, then reset", async ({
+		page,
+	}) => {
+		const grip = page.locator(".clock .grip");
+		const position = () =>
+			grip.evaluate((el) => {
+				const card = el.getBoundingClientRect();
+				const stage = el.closest(".stage")?.getBoundingClientRect();
+				if (!stage) throw Error("Missing preview");
+				return { x: card.x - stage.x, y: card.y - stage.y };
+			});
+		const start = await position();
+		await grip.press("ArrowUp");
+		await expect.poll(position).toEqual({ ...start, y: start.y - 10 });
+		await grip.hover();
+		const box = await grip.boundingBox();
+		if (!box) throw Error("Missing clock");
+		await page.mouse.down();
+		await page.mouse.move(box.x + box.width / 2 + 65, box.y + box.height / 2, {
+			steps: 5,
+		});
+		await page.mouse.up();
+		await expect
+			.poll(async () => (await position()).x)
+			.toBeGreaterThan(start.x + 60);
+		await page.getByRole("button", { name: "Reset layout" }).click();
+		await expect.poll(position).toEqual(start);
+	});
+	test("mobile playback and navigation", async ({ page }) => {
+		await page.setViewportSize({ width: 375, height: 812 });
+		await page.getByRole("button", { name: "Play", exact: true }).click();
+		await page.getByRole("button", { name: "Pause", exact: true }).click();
+		await expect(page.locator(".wave")).toHaveAttribute(
+			"data-playing",
+			"false",
+		);
+		await page.locator(".mobile-menu").click();
+		await page.getByRole("navigation").getByText("Widgets").click();
+		await expect(page.locator("#widgets")).toBeInViewport();
+		await expect(page.getByRole("navigation")).toBeHidden();
 	});
 });

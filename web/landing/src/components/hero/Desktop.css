@@ -1,0 +1,360 @@
+.desktop {
+	position: relative;
+	padding-block: 12px 36px;
+}
+.stage {
+	width: min(1240px, 96%);
+	height: clamp(302px, 24vw, 366px);
+	position: relative;
+	margin: auto;
+	container-type: inline-size;
+}
+.tile {
+	position: absolute;
+	left: var(--x);
+	top: var(--y);
+	width: var(--w);
+	animation: appear 0.85s var(--delay) var(--ease) backwards;
+	font-size: clamp(12px, 1.37cqw, 17px);
+	user-select: none;
+}
+.glass {
+	position: relative;
+	z-index: 1;
+	pointer-events: none;
+	border: 1px solid #ffffffba;
+	box-shadow:
+		inset 0 1px 1px #fff8,
+		0 13px 36px #0c2a5821,
+		0 2px 5px #2b477512;
+	background: linear-gradient(130deg, #ffffffdf, #ffffff9c);
+	backdrop-filter: blur(22px) saturate(125%);
+	padding: 1.12em 1.3em;
+	border-radius: 1.45em;
+	text-align: left;
+	transition:
+		transform 0.36s var(--ease),
+		box-shadow 0.32s;
+}
+.tile:hover .glass {
+	transform: translateY(-4px);
+	box-shadow: 0 14px 46px #12275730;
+}
+.grip {
+	position: absolute;
+	inset: 0;
+	cursor: grab;
+	border-radius: 1.45em;
+	touch-action: none;
+}
+.grip:active {
+	cursor: grabbing;
+}
+.tile:has(.grip:active) .glass {
+	transform: scale(1.04);
+}
+:where(.stage[data-active="weather"]) .weather,
+:where(.stage[data-active="clock"]) .clock,
+:where(.stage[data-active="music"]) .music,
+:where(.stage[data-active="stats"]) .stats {
+	z-index: 1;
+}
+.tile:hover,
+.tile:focus-within {
+	z-index: 2;
+}
+.weather {
+	--x: 5%;
+	--y: 17%;
+	--w: 17.5%;
+	--delay: 0.34s;
+}
+.weather b,
+.stats .glass > div,
+.song,
+.forecast,
+.wave,
+.hint,
+.hint button,
+.play {
+	display: flex;
+	align-items: center;
+}
+.forecast,
+.wave {
+	justify-content: space-between;
+}
+.forecast strong {
+	font-size: 3.05em;
+	letter-spacing: -0.07em;
+	font-weight: 510;
+}
+.forecast svg {
+	width: 45%;
+	filter: drop-shadow(0 5px 4px #11387a24);
+}
+.forecast circle {
+	animation: sunrise 2.4s ease-in-out 2 alternate;
+}
+@keyframes sunrise {
+	to {
+		transform: translate(-4px, 4px);
+	}
+}
+.weather b {
+	margin: 0.55em 0 0.18em;
+	gap: 6px;
+	letter-spacing: -0.02em;
+	font-weight: 630;
+}
+.glass span {
+	display: block;
+	font-size: 0.83em;
+	color: #465771;
+	letter-spacing: -0.02em;
+	font-weight: 480;
+}
+.clock {
+	--x: 25.5%;
+	--y: 41%;
+	--w: 22%;
+	--delay: 0.43s;
+}
+.clock .glass {
+	text-align: center;
+	padding: 1.38em 0.5em;
+}
+.clock time {
+	font-size: 4.12em;
+	line-height: 1;
+	font-weight: 510;
+	letter-spacing: -0.08em;
+	font-variant-numeric: tabular-nums;
+}
+.clock span {
+	margin-top: 0.6em;
+	font-size: 0.9em;
+}
+.music {
+	--x: 50%;
+	--y: 21%;
+	--w: 24.5%;
+	--delay: 0.51s;
+}
+.song {
+	gap: 0.8em;
+}
+.cover {
+	width: 3.4em;
+	aspect-ratio: 1;
+	border-radius: 0.72em;
+	background:
+		linear-gradient(#dd62315c, #fba03b24 48%, #180e32a8),
+		url(/alpine.webp) 10% center / cover;
+	box-shadow: var(--shadow);
+}
+.song b {
+	font-size: 1.06em;
+	font-weight: 620;
+	letter-spacing: -0.03em;
+}
+.song span {
+	margin-top: 0.2em;
+}
+.play {
+	pointer-events: auto;
+	position: relative;
+	z-index: 1;
+	margin-left: auto;
+	background: var(--ink);
+	border-radius: 50%;
+	color: white;
+	width: 2.35em;
+	aspect-ratio: 1;
+	justify-content: center;
+}
+.play:hover {
+	transform: scale(1.1);
+	background: var(--blue);
+}
+.wave {
+	margin-top: 1em;
+	height: 2.1em;
+}
+.wave i {
+	width: 1.28%;
+	max-height: 100%;
+	background: #2468fa;
+	border-radius: 10px;
+}
+.wave i:nth-child(n + 18) {
+	background: #849cc469;
+}
+.wave[data-playing="true"] i {
+	background: var(--blue);
+	animation: bounce 0.66s infinite ease-in-out alternate;
+}
+@keyframes bounce {
+	to {
+		transform: scaleY(0.24);
+	}
+}
+.stats {
+	--x: 77.5%;
+	--y: 36%;
+	--w: 18%;
+	--delay: 0.6s;
+}
+.stats .glass > div {
+	gap: 0.5em;
+	font-weight: 570;
+	font-size: 0.91em;
+}
+.stats strong {
+	margin-left: auto;
+	font-weight: 630;
+	font-size: 1.25em;
+}
+.stats .glass > svg {
+	height: 3.5em;
+	width: 100%;
+	margin-block: 0.48em;
+}
+.stats .glass > div:last-child {
+	font-size: 0.78em;
+}
+.meter {
+	flex: 1;
+	height: 6px;
+	background: linear-gradient(to right, #387afb 48%, #809dc840 48%);
+	border-radius: 10px;
+}
+.hint,
+.hint button {
+	justify-content: center;
+	gap: 9px;
+	font-size: 13px;
+	font-weight: 530;
+	color: white;
+	height: 40px;
+}
+.hint {
+	animation: appear 0.7s 0.78s var(--ease) backwards;
+	text-shadow: 0 1px 5px #0a254f;
+}
+.hint button {
+	background: #0c274a80;
+	backdrop-filter: blur(18px);
+	padding-inline: 18px;
+	border: 1px solid #ffffff70;
+	border-radius: 40px;
+}
+.hint button:hover {
+	background: var(--ink);
+}
+@media (max-width: 900px) {
+	.stage {
+		height: 270px;
+	}
+	.weather {
+		--x: 1%;
+		--w: 19%;
+	}
+	.clock {
+		--x: 22%;
+		--w: 23%;
+	}
+	.music {
+		--x: 47%;
+		--w: 29%;
+	}
+	.stats {
+		--x: 78%;
+		--w: 21%;
+	}
+}
+@media (max-width: 700px) {
+	.desktop {
+		padding: 14px 0 18px;
+	}
+	.stage {
+		max-width: 490px;
+		height: clamp(290px, 77vw, 360px);
+	}
+	.tile {
+		font-size: clamp(10px, 3.25cqw, 15px);
+	}
+	.weather {
+		--x: 3%;
+		--w: 41%;
+		--y: 10%;
+	}
+	.clock {
+		--x: 48%;
+		--w: 49%;
+		--y: 17%;
+	}
+	.music {
+		--x: 2%;
+		--w: 53%;
+		--y: 57%;
+	}
+	.stats {
+		--x: 58%;
+		--w: 40%;
+		--y: 53%;
+	}
+	.song {
+		gap: 0.55em;
+	}
+	.glass {
+		padding: 1em;
+	}
+	.clock time {
+		font-size: 3.45em;
+	}
+	.clock .glass {
+		padding: 1.1em 0.4em;
+	}
+	.weather .glass {
+		padding: 0.8em 1.2em;
+	}
+	.weather b {
+		margin-top: 0.15em;
+	}
+	.play {
+		width: 2.6em;
+	}
+	.wave {
+		margin-top: 0.6em;
+	}
+	.stats .glass > svg {
+		height: 3em;
+	}
+}
+@media (min-width: 901px) and (max-height: 820px) {
+	.desktop {
+		padding-block: 6px 16px;
+	}
+	.stage {
+		height: clamp(250px, 35vh, 290px);
+		width: min(1150px, 96%);
+	}
+	.clock {
+		--y: 37%;
+	}
+	.stats {
+		--y: 33%;
+	}
+}
+.stats .glass > svg {
+	animation: draw 1.3s 0.72s var(--ease) backwards;
+}
+@keyframes draw {
+	from {
+		clip-path: inset(0 100% 0 0);
+	}
+	to {
+		clip-path: inset(0);
+	}
+}

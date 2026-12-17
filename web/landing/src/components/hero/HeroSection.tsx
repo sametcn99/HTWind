@@ -1,7 +1,8 @@
+import { ArrowDown, ChevronRight } from "lucide-react";
 import { RELEASES_URL } from "../../config/constants";
-import type { GitHubReleaseAsset, ScreenshotItem } from "../../config/types";
-import { interpolate } from "../../i18n/interpolate";
+import type { GitHubReleaseAsset } from "../../config/types";
 import { useLocale } from "../../i18n/LocaleContext";
+import { Desktop } from "./Desktop";
 import { DownloadMenu } from "./DownloadMenu";
 
 type HeroSectionProps = {
@@ -10,7 +11,6 @@ type HeroSectionProps = {
 	releaseDate: string;
 	latestReleaseUrl?: string;
 	latestAssets: GitHubReleaseAsset[];
-	onSelectImage: (image: ScreenshotItem) => void;
 };
 
 export function HeroSection({
@@ -19,59 +19,47 @@ export function HeroSection({
 	releaseDate,
 	latestReleaseUrl,
 	latestAssets,
-	onSelectImage,
 }: HeroSectionProps) {
-	const { messages } = useLocale();
-	const screenshot = messages.content.overviewScreenshots[0];
+	const {
+		messages: { design },
+	} = useLocale();
+	const [intro, accent] = design.heroHeading.split("\n");
 	return (
-		<section className="hero wrap" aria-labelledby="hero-heading">
-			<div className="hero-copy">
-				<p className="eyebrow">
+		<section className="hero" aria-labelledby="hero-heading">
+			<div className="hero-copy wrap">
+				<a
+					className="release"
+					href={latestReleaseUrl ?? RELEASES_URL}
+					target="_blank"
+					rel="noopener noreferrer"
+					title={releaseDate}
+				>
 					<span className="status-dot" />
-					{messages.design.eyebrow}
-				</p>
-				<h1 id="hero-heading">{messages.design.heroHeading}</h1>
-				<p className="hero-description">{messages.design.heroDescription}</p>
-				<DownloadMenu
-					isLoadingRelease={isLoadingRelease}
-					latestAssets={latestAssets}
-				/>
-				<div className="release-meta" aria-live="polite">
-					<a
-						href={latestReleaseUrl ?? RELEASES_URL}
-						target="_blank"
-						rel="noopener noreferrer"
+					{design.eyebrow}
+					<span
+						className={isLoadingRelease ? "sr-only" : "version"}
+						aria-live="polite"
 					>
 						{releaseText}
+					</span>
+					<ChevronRight size={14} />
+				</a>
+				<h1 id="hero-heading">
+					{intro} <em>{accent}</em>
+				</h1>
+				<p className="hero-description">{design.heroDescription}</p>
+				<div className="actions">
+					<DownloadMenu
+						isLoadingRelease={isLoadingRelease}
+						latestAssets={latestAssets}
+					/>
+					<a className="button secondary" href="#explore">
+						{design.navExplore}
+						<ArrowDown size={17} />
 					</a>
-					<span>{releaseDate}</span>
 				</div>
 			</div>
-			<figure className="hero-figure">
-				<div className="hero-image-mat">
-					<button
-						type="button"
-						className="screenshot-button"
-						onClick={() => onSelectImage(screenshot)}
-						aria-label={interpolate(messages.sections.overview.viewLarger, {
-							alt: screenshot.alt,
-						})}
-					>
-						<img
-							className="hero-screenshot"
-							src={screenshot.src}
-							alt={screenshot.alt}
-							width="1380"
-							height="990"
-							fetchPriority="high"
-						/>
-					</button>
-				</div>
-				<figcaption>
-					<span>HTWind / Windows</span>
-					<span>{messages.design.library}</span>
-				</figcaption>
-			</figure>
+			<Desktop />
 		</section>
 	);
 }

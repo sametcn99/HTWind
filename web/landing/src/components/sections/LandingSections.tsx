@@ -1,3 +1,20 @@
+import {
+	Activity,
+	ClipboardList,
+	Clock,
+	CloudSun,
+	CodeXml,
+	Folder,
+	Globe,
+	Images,
+	LayoutGrid,
+	Maximize2,
+	Network,
+	PanelsTopLeft,
+	Settings2,
+	ShieldCheck,
+	Terminal,
+} from "lucide-react";
 import { useState } from "react";
 import {
 	GITHUB_REPOSITORY_URL,
@@ -9,6 +26,18 @@ import type { ScreenshotItem } from "../../config/types";
 import { interpolate } from "../../i18n/interpolate";
 import { useLocale } from "../../i18n/LocaleContext";
 
+const widgetIcons = [
+	Clock,
+	CloudSun,
+	Network,
+	Activity,
+	ClipboardList,
+	Folder,
+	Globe,
+	Terminal,
+];
+const featureIcons = [CodeXml, ShieldCheck, PanelsTopLeft];
+const viewIcons = [LayoutGrid, Images, Settings2];
 export function ProductFacts() {
 	const { messages } = useLocale();
 	return (
@@ -36,7 +65,7 @@ export function AppShowcase({
 	onSelectImage: (image: ScreenshotItem) => void;
 }) {
 	const { messages } = useLocale();
-	const [active, setActive] = useState(1);
+	const [active, setActive] = useState(0);
 	const labels = [
 		messages.design.library,
 		messages.design.gallery,
@@ -61,16 +90,20 @@ export function AppShowcase({
 					className="segmented-control"
 					aria-label={messages.design.navExplore}
 				>
-					{labels.map((label, index) => (
-						<button
-							key={label}
-							type="button"
-							aria-pressed={active === index}
-							onClick={() => setActive(index)}
-						>
-							{label}
-						</button>
-					))}
+					{labels.map((label, index) => {
+						const Icon = viewIcons[index];
+						return (
+							<button
+								key={label}
+								type="button"
+								aria-pressed={active === index}
+								onClick={() => setActive(index)}
+							>
+								<Icon size={16} />
+								{label}
+							</button>
+						);
+					})}
 				</fieldset>
 				<span className="mono">Windows · WebView2</span>
 			</div>
@@ -93,7 +126,7 @@ export function AppShowcase({
 						decoding="async"
 					/>
 					<span className="expand-cue" aria-hidden="true">
-						↗
+						<Maximize2 size={19} />
 					</span>
 				</button>
 			</div>
@@ -109,6 +142,7 @@ export function WidgetCollection() {
 	const { messages } = useLocale();
 	return (
 		<section
+			id="widgets"
 			className="widgets-section section wrap"
 			aria-labelledby="widgets-heading"
 		>
@@ -125,33 +159,39 @@ export function WidgetCollection() {
 				</a>
 			</div>
 			<div className="widget-shelf">
-				{messages.content.widgets.map((widget) => (
-					<a
-						key={widget.id}
-						href={`${GITHUB_REPOSITORY_URL}/blob/main/HTWind/Templates/${widget.id}.html`}
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						<span className="widget-file" aria-hidden="true">
-							&lt;/&gt;
-						</span>
-						<span>{widget.label}</span>
-						<span className="widget-extension">
-							.html <span aria-hidden="true">↗</span>
-						</span>
-					</a>
-				))}
+				{messages.content.widgets.map((widget, index) => {
+					const Icon = widgetIcons[index] ?? CodeXml;
+					return (
+						<a
+							key={widget.id}
+							href={`${GITHUB_REPOSITORY_URL}/blob/main/HTWind/Templates/${widget.id}.html`}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<span className="widget-file" aria-hidden="true">
+								<Icon size={22} />
+							</span>
+							<span>{widget.label}</span>
+							<span className="widget-extension">
+								.html <span aria-hidden="true">↗</span>
+							</span>
+						</a>
+					);
+				})}
 			</div>
 			<div className="capability-list">
-				{messages.content.featureCards.map((feature, index) => (
-					<article key={feature.title}>
-						<span className="capability-symbol" aria-hidden="true">
-							{["</>", ">_", "⊞"][index]}
-						</span>
-						<h3>{feature.title}</h3>
-						<p>{feature.description}</p>
-					</article>
-				))}
+				{messages.content.featureCards.map((feature, index) => {
+					const Icon = featureIcons[index] ?? CodeXml;
+					return (
+						<article key={feature.title}>
+							<span className="capability-symbol" aria-hidden="true">
+								<Icon size={24} />
+							</span>
+							<h3>{feature.title}</h3>
+							<p>{feature.description}</p>
+						</article>
+					);
+				})}
 			</div>
 		</section>
 	);
@@ -248,7 +288,7 @@ export function BuilderSection() {
 							htwind.widget.json
 						</button>
 					</fieldset>
-					<pre>
+					<pre key={String(showManifest)}>
 						<code>{showManifest ? manifestExample : htmlExample}</code>
 					</pre>
 					<div className="code-status">

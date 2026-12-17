@@ -1,103 +1,124 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource/instrument-serif/400-italic.css";
 :root {
-	font-family:
-		"Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
-	color: #222821;
-	background: #f6f5f0;
-	font-synthesis: none;
-	text-rendering: optimizeLegibility;
-	-webkit-font-smoothing: antialiased;
-	-moz-osx-font-smoothing: grayscale;
+	font-family: "Inter Variable", "Segoe UI", sans-serif;
+	color: #101929;
+	background: #fff;
 	color-scheme: light;
-	--paper: #f6f5f0;
-	--ink: #222821;
-	--muted: #60665d;
-	--line: #d9dcd2;
-	--green: #2c4732;
+	font-synthesis: none;
+	-webkit-font-smoothing: antialiased;
+	--ink: #101929;
+	--muted: #536177;
+	--line: #dce3ec;
+	--blue: #165dec;
 	--mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+	--shadow: 0 4px 10px #0d2c5b08, 0 1px 2px #0d2c5b0d;
+	--ease: cubic-bezier(0.2, 0.8, 0.25, 1);
 }
 * {
 	box-sizing: border-box;
 }
 html {
 	scroll-behavior: smooth;
-	scroll-padding-top: 30px;
+	scroll-padding-top: 15px;
 }
-body {
+body,
+h1,
+h2,
+h3,
+p,
+figure,
+ul,
+fieldset {
 	margin: 0;
-	min-width: 320px;
+}
+ul,
+fieldset,
+button {
+	border: none;
+	padding: 0;
+	min-inline-size: 0;
 }
 button,
-select,
-input {
+select {
+	color: inherit;
 	font: inherit;
+	cursor: pointer;
+	background: none;
 }
 a {
 	color: inherit;
 	text-decoration: none;
 }
-button,
-a,
-select {
-	-webkit-tap-highlight-color: transparent;
-}
-button,
-select {
-	cursor: pointer;
-}
 button:disabled {
 	cursor: default;
 }
+button,
 a,
-button {
+summary,
+select {
+	-webkit-tap-highlight-color: transparent;
 	transition:
-		background-color 160ms,
-		color 160ms,
-		border-color 160ms;
+		background-color 0.22s,
+		color 0.22s,
+		box-shadow 0.3s,
+		transform 0.3s var(--ease),
+		border-color 0.22s;
 }
-button:focus-visible,
-a:focus-visible,
-select:focus-visible,
-summary:focus-visible,
-pre:focus-visible {
-	outline: 3px solid #6a7c32;
-	outline-offset: 5px;
+:focus-visible,
+.language:focus-within {
+	outline: 3px solid #5296ff;
+	outline-offset: 4px;
 }
 ::selection {
-	background: #d5e3b9;
-	color: #222821;
+	background: #c3e0ff;
+	color: #081f52;
 }
 img {
 	max-width: 100%;
 }
 h1,
 h2,
-h3,
-p,
-figure {
-	margin: 0;
-}
-h1,
-h2 {
-	font-weight: 450;
-	letter-spacing: -0.055em;
+h3 {
 	text-wrap: balance;
 	overflow-wrap: anywhere;
+	letter-spacing: -0.05em;
+	line-height: 1.1;
+	font-weight: 610;
 }
 h2 {
-	font-size: clamp(2rem, 3.6vw, 3.1rem);
-	line-height: 1.1;
+	font-size: clamp(2.1rem, 4.3vw, 3.65rem);
 }
 p {
-	line-height: 1.75;
+	line-height: 1.65;
+	color: var(--muted);
+	text-wrap: pretty;
+}
+:lang(ar),
+:lang(hi) {
+	/* biome-ignore lint/complexity/noImportantStyles: Preserve joining scripts throughout the page. */
+	letter-spacing: normal !important;
+}
+@keyframes appear {
+	from {
+		opacity: 0;
+		transform: translateY(16px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
 }
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;
 	}
 	*,
-	*::before,
-	*::after {
-		transition: none;
-		animation: none;
+	*::after,
+	*::before {
+		/* biome-ignore lint/complexity/noImportantStyles: User motion preferences override component animations. */
+		animation: none !important;
+		/* biome-ignore lint/complexity/noImportantStyles: User motion preferences override component transitions. */
+		transition: none !important;
 	}
 }
