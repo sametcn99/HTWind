@@ -227,7 +227,7 @@
 		"library": "Bibliothek",
 		"gallery": "Galerie",
 		"settings": "Einstellungen",
-		"widgetsHeading": "Mit etwas Nützlichem starten.",
+		"widgetsHeading": "Widgets ausprobieren.",
 		"buildHeading": "Ein wenig HTML genügt.",
 		"buildDescription": "Schreibe Widgets mit HTML, CSS und JavaScript. Bearbeite sie in der App mit Live-Vorschau und teile sie als Paket.",
 		"docs": "Dokumentation lesen",
@@ -244,6 +244,15 @@
 		"resetLayout": "Layout zurücksetzen",
 		"play": "Abspielen",
 		"pause": "Pause",
-		"weather": "Teils bewölkt"
+		"weather": "Teils bewölkt",
+		"guide": "Doku",
+		"demo": "Live-Demo",
+		"sample": "Beispieldaten · Kein Gerätezugriff",
+		"copy": "Kopieren",
+		"copied": "Kopiert",
+		"manual": "Manuell kopieren",
+		"save": "Herunterladen",
+		"retry": "Erneut versuchen",
+		"notes": "Versionshinweise"
 	}
 }

@@ -11,6 +11,7 @@ export function isGitHubRelease(value: unknown): value is GitHubRelease {
 		(release.name === null || typeof release.name === "string") &&
 		(release.published_at === null ||
 			typeof release.published_at === "string") &&
+		(release.body == null || typeof release.body === "string") &&
 		typeof release.html_url === "string" &&
 		(release.assets === undefined ||
 			(Array.isArray(release.assets) &&

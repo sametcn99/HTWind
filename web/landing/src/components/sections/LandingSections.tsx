@@ -1,41 +1,20 @@
 import {
-	Activity,
-	ClipboardList,
-	Clock,
-	CloudSun,
+	BookOpen,
 	CodeXml,
-	Folder,
-	Globe,
 	Images,
 	LayoutGrid,
 	Maximize2,
-	Network,
 	PanelsTopLeft,
 	Settings2,
 	ShieldCheck,
-	Terminal,
 } from "lucide-react";
 import { useState } from "react";
-import {
-	GITHUB_REPOSITORY_URL,
-	WIDGET_PACKAGE_EXAMPLE_URL,
-	WIDGET_PACKAGE_SCHEMA_URL,
-	WIDGET_PROMPT_URL,
-} from "../../config/constants";
 import type { ScreenshotItem } from "../../config/types";
 import { interpolate } from "../../i18n/interpolate";
 import { useLocale } from "../../i18n/LocaleContext";
+import { FileActions } from "../FileActions";
+import { WidgetDemo } from "./WidgetDemo";
 
-const widgetIcons = [
-	Clock,
-	CloudSun,
-	Network,
-	Activity,
-	ClipboardList,
-	Folder,
-	Globe,
-	Terminal,
-];
 const featureIcons = [CodeXml, ShieldCheck, PanelsTopLeft];
 const viewIcons = [LayoutGrid, Images, Settings2];
 export function ProductFacts() {
@@ -148,37 +127,8 @@ export function WidgetCollection() {
 		>
 			<div className="section-intro">
 				<h2 id="widgets-heading">{messages.design.widgetsHeading}</h2>
-				<a
-					className="text-link"
-					href={`${GITHUB_REPOSITORY_URL}/tree/main/HTWind/Templates`}
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					{messages.design.source}
-					<span aria-hidden="true">↗</span>
-				</a>
 			</div>
-			<div className="widget-shelf">
-				{messages.content.widgets.map((widget, index) => {
-					const Icon = widgetIcons[index] ?? CodeXml;
-					return (
-						<a
-							key={widget.id}
-							href={`${GITHUB_REPOSITORY_URL}/blob/main/HTWind/Templates/${widget.id}.html`}
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							<span className="widget-file" aria-hidden="true">
-								<Icon size={22} />
-							</span>
-							<span>{widget.label}</span>
-							<span className="widget-extension">
-								.html <span aria-hidden="true">↗</span>
-							</span>
-						</a>
-					);
-				})}
-			</div>
+			<WidgetDemo />
 			<div className="capability-list">
 				{messages.content.featureCards.map((feature, index) => {
 					const Icon = featureIcons[index] ?? CodeXml;
@@ -224,7 +174,7 @@ const manifestExample = JSON.stringify(
 	2,
 );
 
-export function BuilderSection() {
+export function BuilderSection({ openDocs }: { openDocs: () => void }) {
 	const { messages } = useLocale();
 	const [showManifest, setShowManifest] = useState(false);
 	return (
@@ -238,38 +188,15 @@ export function BuilderSection() {
 					<p className="eyebrow">HTML / CSS / JavaScript</p>
 					<h2 id="build-heading">{messages.design.buildHeading}</h2>
 					<p>{messages.design.buildDescription}</p>
-					<a
-						className="button button-light"
-						href={GITHUB_REPOSITORY_URL}
-						target="_blank"
-						rel="noopener noreferrer"
+					<button
+						type="button"
+						className="button button-docs"
+						aria-haspopup="dialog"
+						onClick={openDocs}
 					>
+						<BookOpen size={18} />
 						{messages.design.docs}
-						<span aria-hidden="true">↗</span>
-					</a>
-					<div className="builder-resources">
-						<a
-							href={WIDGET_PACKAGE_SCHEMA_URL}
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							{messages.sections.packages.schemaLabel} ↗
-						</a>
-						<a
-							href={WIDGET_PACKAGE_EXAMPLE_URL}
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							{messages.sections.packages.exampleLabel} ↗
-						</a>
-						<a
-							href={WIDGET_PROMPT_URL}
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							{messages.sections.widgets.promptLabel} ↗
-						</a>
-					</div>
+					</button>
 				</div>
 				<div className="code-panel" dir="ltr">
 					<fieldset className="code-tabs" aria-label={messages.design.navBuild}>
@@ -294,7 +221,11 @@ export function BuilderSection() {
 					<div className="code-status">
 						<span className="status-dot" />
 						{showManifest ? "JSON" : "HTML"}
-						<span>UTF-8</span>
+						<FileActions
+							key={String(showManifest)}
+							source={showManifest ? manifestExample : htmlExample}
+							name={showManifest ? "htwind.widget.json" : "clock.html"}
+						/>
 					</div>
 				</div>
 			</div>

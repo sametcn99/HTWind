@@ -1,5 +1,5 @@
 .site {
-	background: linear-gradient(#f7faff, white 320px);
+	background: var(--page);
 }
 .wrap {
 	width: min(1160px, 90%);
@@ -16,7 +16,7 @@
 }
 .skip-link:focus {
 	clip-path: none;
-	background: white;
+	background: var(--surface);
 	z-index: 100;
 	inset: 10px auto auto 10px;
 	width: auto;
@@ -32,14 +32,11 @@
 .button,
 .actions,
 .release,
-.download-actions,
-.download-toggle,
 .version,
 .product-facts,
 .showcase-toolbar,
 .showcase-caption,
 .segmented-control,
-.text-link,
 .footer-bottom,
 .footer-links,
 .code-status,
@@ -67,7 +64,7 @@ summary {
 }
 .site-nav {
 	gap: clamp(20px, 2.65vw, 44px);
-	color: #38475b;
+	color: #c0cde3;
 	margin-inline-start: 45px;
 }
 .site-nav a {
@@ -89,7 +86,6 @@ summary {
 }
 .site-nav a:hover,
 .language:hover,
-.text-link:hover,
 .footer-links a:hover,
 .footer-bottom a:hover {
 	color: var(--blue);
@@ -111,7 +107,8 @@ summary {
 	opacity: 0;
 }
 .source-link {
-	background: var(--ink);
+	background: #1a2940;
+	border: 1px solid #30435d;
 	color: white;
 	gap: 8px;
 	height: 40px;
@@ -139,32 +136,41 @@ summary {
 	z-index: -1;
 	height: clamp(540px, 43vw, 760px);
 	background:
-		linear-gradient(white, transparent 40%),
+		linear-gradient(
+			#080e1b 0%,
+			#0b1731e0 22%,
+			#192e5980 54%,
+			#05122c70 78%,
+			#080e1b 100%
+		),
 		url(/alpine.webp) center bottom / 100% 100% no-repeat;
+	background-color: #6685bb;
+	background-blend-mode: normal, multiply;
 }
 .hero-copy {
 	position: relative;
 	z-index: 3;
 }
 .release {
+	max-width: 100%;
 	display: inline-flex;
 	justify-content: center;
 	gap: 10px;
 	min-height: 34px;
 	padding: 7px 13px 7px 16px;
-	border: 1px solid #dee5ef;
+	border: 1px solid var(--line);
 	border-radius: 40px;
 	box-shadow: var(--shadow);
-	background: #ffffffba;
+	background: #111d31d9;
 	font-size: 13px;
-	color: #40516a;
+	color: #c3d4ed;
 	font-weight: 510;
 	animation: appear 0.55s var(--ease) backwards;
 }
 .release:hover,
 .secondary:hover {
-	background: #f4f8ff;
-	border-color: #bad3fc;
+	background: #22365a;
+	border-color: #4c71ab;
 	transform: translateY(-2px);
 }
 .version {
@@ -218,8 +224,7 @@ h1:lang(hi) {
 	margin-top: 31px;
 	animation: appear 0.7s 0.2s var(--ease) backwards;
 }
-.button,
-.download-toggle {
+.button {
 	gap: 11px;
 	min-height: 53px;
 	border-radius: 100px;
@@ -231,29 +236,23 @@ h1:lang(hi) {
 }
 .secondary,
 .button-outline,
-.button-light {
-	background: #ffffffeb;
-	border: 1px solid #dbe2ef;
+.button-docs {
+	background: #162641e6;
+	border: 1px solid #3b5277;
 	box-shadow: var(--shadow);
 	color: var(--ink);
 }
 .secondary svg,
-.download-toggle svg,
-.source-link svg:last-child,
-.text-link span {
+.button-primary svg:last-child {
 	transition: transform 0.25s;
 }
 .secondary:hover svg {
 	transform: translateY(3px);
 }
-.source-link:hover svg:last-child,
-.text-link:hover span {
-	transform: translate(2px, -2px);
+.button-primary:hover svg:last-child {
+	transform: translateY(2px);
 }
-.download-area {
-	position: relative;
-}
-.download-actions {
+.button-primary {
 	color: white;
 	background: linear-gradient(170deg, #347dff, #1055e7);
 	border-radius: 50px;
@@ -265,77 +264,9 @@ h1:lang(hi) {
 		box-shadow 0.25s,
 		transform 0.25s;
 }
-.download-actions:hover {
+.button-primary:hover {
 	transform: translateY(-2px);
 	box-shadow: 0 7px 25px #1166ff50;
-}
-.button-primary {
-	padding-inline-end: 17px;
-}
-.download-toggle {
-	align-self: stretch;
-	padding: 0;
-	padding-inline: 12px 16px;
-	position: relative;
-}
-.download-toggle:before {
-	content: "";
-	position: absolute;
-	inset-inline-start: 0;
-	height: 23px;
-	width: 1px;
-	background: #ffffff60;
-}
-.download-toggle:disabled {
-	opacity: 0.55;
-}
-.download-toggle[aria-expanded="true"] svg {
-	transform: rotate(180deg);
-}
-.download-panel {
-	background: white;
-	position: absolute;
-	top: calc(100% + 12px);
-	inset-inline-start: 0;
-	width: min(390px, 90vw);
-	text-align: start;
-	border: 1px solid var(--line);
-	border-radius: 19px;
-	padding: 10px;
-	box-shadow: 0 16px 60px #0b245233;
-	animation: appear 0.22s var(--ease);
-}
-.download-heading {
-	padding: 9px 12px;
-	font-size: 13px;
-}
-.download-panel ul {
-	list-style: none;
-	max-height: 45vh;
-	overflow: auto;
-}
-.download-panel a {
-	display: flex;
-	align-items: center;
-	gap: 12px;
-	padding: 12px;
-	justify-content: space-between;
-	border-radius: 10px;
-	font-size: 14px;
-	overflow-wrap: anywhere;
-}
-.download-panel small,
-.file-size {
-	display: block;
-	margin-top: 4px;
-	font-size: 12px;
-	color: var(--muted);
-}
-.file-size {
-	white-space: nowrap;
-}
-.download-panel a:hover {
-	background: #f1f6ff;
 }
 @media (max-width: 960px) {
 	.site-nav {
@@ -364,7 +295,7 @@ h1:lang(hi) {
 		padding: 16px 24px;
 		border-radius: 20px;
 		box-shadow: 0 14px 50px #10397622;
-		background: white;
+		background: var(--surface);
 		border: 1px solid var(--line);
 	}
 	.site-nav[data-open="true"] {
@@ -384,8 +315,7 @@ h1:lang(hi) {
 		padding: 0;
 		justify-content: center;
 	}
-	.source-link span,
-	.source-link svg:last-child {
+	.source-link span {
 		display: none;
 	}
 	.wordmark {
@@ -432,16 +362,8 @@ h1:lang(hi) {
 		margin-top: 25px;
 		gap: 9px;
 	}
-	.download-toggle {
-		min-height: 49px;
-		padding-inline: 11px;
-	}
 	.secondary {
 		display: none;
-	}
-	.download-panel {
-		left: 50%;
-		translate: -50%;
 	}
 }
 .product-facts {
@@ -505,7 +427,7 @@ summary {
 }
 .segmented-control {
 	border-radius: 50px;
-	background: #f1f4f9;
+	background: #080f1e;
 	padding: 5px;
 }
 .segmented-control button,
@@ -524,7 +446,7 @@ summary {
 	color: var(--blue);
 }
 .segmented-control button[aria-pressed="true"] {
-	background: white;
+	background: #20314c;
 	box-shadow: 0 2px 6px #19284116;
 	color: var(--blue);
 }
@@ -532,7 +454,7 @@ summary {
 	border-radius: 30px;
 	padding: 5% 10% 0;
 	background:
-		linear-gradient(#f9fbff88, transparent 60%),
+		linear-gradient(#08193299, #08173680),
 		url(/alpine.webp) center / cover;
 	overflow: hidden;
 }
@@ -555,7 +477,6 @@ summary {
 	transform: translateY(-4px) scale(1.012);
 }
 .expand-cue,
-.widget-file,
 .capability-symbol,
 .footer-bottom > a:last-child {
 	display: grid;
@@ -563,14 +484,14 @@ summary {
 	border-radius: 50%;
 	width: 44px;
 	height: 44px;
-	background: #eef4ff;
+	background: #132644;
 	color: var(--blue);
 }
 .expand-cue {
 	position: absolute;
 	inset: auto 18px 18px auto;
 	box-shadow: var(--shadow);
-	background: white;
+	background: var(--surface);
 }
 .showcase-caption {
 	margin-top: 18px;
@@ -581,56 +502,8 @@ summary {
 .widgets-section {
 	padding-top: 10px;
 }
-.text-link {
-	color: var(--blue);
-	font-size: 15px;
-	font-weight: 560;
-	gap: 8px;
-	flex-shrink: 0;
-}
-.widget-shelf,
 .capability-list {
 	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-	gap: 14px;
-}
-.widget-shelf a {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	border: 1px solid var(--line);
-	font-size: 14px;
-	padding: 17px 15px;
-	font-weight: 570;
-	letter-spacing: -0.02em;
-	border-radius: 18px;
-	box-shadow: var(--shadow);
-	overflow-wrap: anywhere;
-}
-.widget-file {
-	flex-shrink: 0;
-	border-radius: 13px;
-}
-.widget-shelf a:nth-child(3n + 2) .widget-file {
-	background: #fff5e3;
-	color: #be6b0d;
-}
-.widget-shelf a:nth-child(3n) .widget-file {
-	background: #eaf9f6;
-	color: #008977;
-}
-.widget-shelf a:hover {
-	transform: translateY(-4px);
-	border-color: #b2ceff;
-	box-shadow: 0 9px 20px #0d2c5b0d;
-}
-.widget-extension {
-	margin-inline-start: auto;
-	font-size: 0;
-}
-.widget-extension span {
-	font-size: 17px;
-	color: var(--muted);
 }
 .capability-list {
 	grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -680,25 +553,14 @@ summary {
 	margin: 22px 0 32px;
 	font-size: 17px;
 }
-.button-light {
+.button-docs {
 	display: inline-flex;
-	border: 0;
+	border: 1px solid #577db2;
 }
-.button-light:hover,
+.button-docs:hover,
 .button-outline:hover {
-	background: #d9e9ff;
+	background: #274880;
 	transform: translateY(-2px);
-}
-.builder-resources {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 12px 18px;
-	margin-top: 26px;
-	color: #bad3ff;
-	font-size: 13px;
-}
-.builder-resources a:hover {
-	color: white;
 }
 .code-panel {
 	background: #080f1d;
@@ -745,8 +607,8 @@ summary {
 	color: #96a7c3;
 	font-size: 12px;
 }
-.code-status span:last-child {
-	margin-left: auto;
+.footer-links button:hover {
+	color: var(--blue);
 }
 .faq-section {
 	align-items: start;
@@ -787,12 +649,12 @@ details[open] summary span {
 	overflow-wrap: anywhere;
 }
 .site-footer {
-	background: linear-gradient(white, #eaf3ff);
+	background: linear-gradient(var(--page), #0b1426);
 	padding-top: 20px;
 }
 .footer-top {
 	background:
-		linear-gradient(105deg, #e1efff 5%, #eaf4ffca 45%, #e4eeff35),
+		linear-gradient(105deg, #172a47 5%, #142241ed 45%, #16234688),
 		url(/alpine.webp) center 40% / cover;
 	border-radius: 30px;
 	padding: 6%;
@@ -803,7 +665,7 @@ details[open] summary span {
 .footer-top p {
 	max-width: 460px;
 	margin-top: 15px;
-	color: #33445e;
+	color: #c4d6ee;
 }
 .button-outline {
 	flex-shrink: 0;
@@ -816,21 +678,21 @@ details[open] summary span {
 	margin-block: 44px;
 }
 .footer-bottom {
-	border-top: 1px solid #cddbea;
+	border-top: 1px solid var(--line);
 	padding-block: 32px;
 }
 .footer-bottom .wordmark {
 	color: var(--ink);
 }
 .footer-bottom > a:last-child {
-	background: white;
+	background: var(--surface);
 	box-shadow: var(--shadow);
 	font-size: 21px;
 }
 @supports (animation-timeline: view()) {
 	.section-intro,
 	.capability-list article,
-	.widget-shelf a,
+	.demo,
 	.builder-inner,
 	.faq-list details,
 	.footer-top {
@@ -907,9 +769,6 @@ details[open] summary span {
 	object-fit: contain;
 }
 @media (max-width: 1000px) {
-	.widget-shelf {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
 	.section-intro > p {
 		max-width: 42%;
 	}
@@ -1001,21 +860,6 @@ details[open] summary span {
 @media (max-width: 560px) {
 	.segmented-control button svg {
 		display: none;
-	}
-	.widget-shelf {
-		grid-template-columns: minmax(0, 1fr);
-		gap: 10px;
-	}
-	.widget-shelf a {
-		padding: 10px 16px;
-	}
-	.widget-file {
-		height: 36px;
-		width: 36px;
-	}
-	.widget-extension {
-		font-size: 12px;
-		color: var(--muted);
 	}
 	.expand-cue {
 		width: 33px;

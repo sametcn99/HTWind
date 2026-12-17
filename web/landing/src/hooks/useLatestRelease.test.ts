@@ -17,7 +17,8 @@ const sampleRelease = {
 			id: 1,
 			name: "HTWind-1.4.0.exe",
 			size: 1024 * 1024,
-			browser_download_url: "https://example.com/HTWind-1.4.0.exe",
+			browser_download_url:
+				"https://github.com/sametcn99/HTWind/releases/download/v1.4.0/HTWind-1.4.0.exe",
 		},
 		{
 			id: 2,

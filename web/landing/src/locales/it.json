@@ -227,7 +227,7 @@
 		"library": "Libreria",
 		"gallery": "Galleria",
 		"settings": "Impostazioni",
-		"widgetsHeading": "Inizia con qualcosa di utile.",
+		"widgetsHeading": "Prova un widget.",
 		"buildHeading": "Basta un po’ di HTML.",
 		"buildDescription": "Crea widget con HTML, CSS e JavaScript. Modificali nell’app, vedi le modifiche in tempo reale e condividili come pacchetto.",
 		"docs": "Leggi la documentazione",
@@ -244,6 +244,15 @@
 		"resetLayout": "Ripristina",
 		"play": "Riproduci",
 		"pause": "Pausa",
-		"weather": "Poco nuvoloso"
+		"weather": "Poco nuvoloso",
+		"guide": "Guida",
+		"demo": "Demo",
+		"sample": "Dati di esempio · Nessun accesso al dispositivo",
+		"copy": "Copia",
+		"copied": "Copiato",
+		"manual": "Copia manualmente",
+		"save": "Scarica",
+		"retry": "Riprova",
+		"notes": "Note di rilascio"
 	}
 }

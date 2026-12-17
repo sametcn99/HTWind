@@ -227,7 +227,7 @@
 		"library": "Bibliotheek",
 		"gallery": "Galerij",
 		"settings": "Instellingen",
-		"widgetsHeading": "Begin met iets nuttigs.",
+		"widgetsHeading": "Probeer een widget.",
 		"buildHeading": "Een beetje HTML is genoeg.",
 		"buildDescription": "Maak widgets met HTML, CSS en JavaScript. Bewerk ze in de app, bekijk wijzigingen direct en deel ze als pakket.",
 		"docs": "Lees de documentatie",
@@ -244,6 +244,15 @@
 		"resetLayout": "Indeling herstellen",
 		"play": "Afspelen",
 		"pause": "Pauzeren",
-		"weather": "Licht bewolkt"
+		"weather": "Licht bewolkt",
+		"guide": "Gids",
+		"demo": "Live demo",
+		"sample": "Voorbeelddata · Geen apparaattoegang",
+		"copy": "Kopiëren",
+		"copied": "Gekopieerd",
+		"manual": "Handmatig kopiëren",
+		"save": "Downloaden",
+		"retry": "Opnieuw",
+		"notes": "Versienotities"
 	}
 }

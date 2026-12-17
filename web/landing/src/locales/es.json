@@ -227,7 +227,7 @@
 		"library": "Biblioteca",
 		"gallery": "Galería",
 		"settings": "Ajustes",
-		"widgetsHeading": "Empieza con algo útil.",
+		"widgetsHeading": "Prueba un widget.",
 		"buildHeading": "Un poco de HTML da para mucho.",
 		"buildDescription": "Crea un widget con HTML, CSS y JavaScript. Edítalo en la aplicación, ve los cambios al instante y compártelo como paquete.",
 		"docs": "Leer la documentación",
@@ -244,6 +244,15 @@
 		"resetLayout": "Restablecer diseño",
 		"play": "Reproducir",
 		"pause": "Pausa",
-		"weather": "Algo nublado"
+		"weather": "Algo nublado",
+		"guide": "Guía",
+		"demo": "Demo",
+		"sample": "Datos de ejemplo · Sin acceso al equipo",
+		"copy": "Copiar",
+		"copied": "Copiado",
+		"manual": "Copiar manualmente",
+		"save": "Descargar",
+		"retry": "Reintentar",
+		"notes": "Notas de versión"
 	}
 }

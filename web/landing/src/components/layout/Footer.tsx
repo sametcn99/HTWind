@@ -3,13 +3,12 @@ import {
 	GITHUB_REPOSITORY_URL,
 	MICROSOFT_STORE_URL,
 	REDDIT_COMMUNITY_URL,
-	RELEASES_URL,
 	SUPPORT_URL,
 } from "../../config/constants";
 import { useLocale } from "../../i18n/LocaleContext";
 import { Brand } from "./Banner";
 
-export function Footer() {
+export function Footer({ openDownloads }: { openDownloads: () => void }) {
 	const { messages } = useLocale();
 	return (
 		<footer className="site-footer">
@@ -37,9 +36,9 @@ export function Footer() {
 					>
 						GitHub ↗
 					</a>
-					<a href={RELEASES_URL} target="_blank" rel="noopener noreferrer">
-						{messages.footer.releases} ↗
-					</a>
+					<button type="button" aria-haspopup="dialog" onClick={openDownloads}>
+						{messages.footer.releases}
+					</button>
 					<a
 						href={MICROSOFT_STORE_URL}
 						target="_blank"

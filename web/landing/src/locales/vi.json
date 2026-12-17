@@ -227,7 +227,7 @@
 		"library": "Thư viện",
 		"gallery": "Bộ sưu tập",
 		"settings": "Cài đặt",
-		"widgetsHeading": "Bắt đầu với thứ hữu ích.",
+		"widgetsHeading": "Dùng thử tiện ích.",
 		"buildHeading": "Một chút HTML là đủ.",
 		"buildDescription": "Viết tiện ích bằng HTML, CSS và JavaScript. Chỉnh sửa trong ứng dụng, xem thay đổi trực tiếp và chia sẻ dưới dạng gói.",
 		"docs": "Đọc tài liệu",
@@ -244,6 +244,15 @@
 		"resetLayout": "Đặt lại bố cục",
 		"play": "Phát",
 		"pause": "Tạm dừng",
-		"weather": "Ít mây"
+		"weather": "Ít mây",
+		"guide": "Tài liệu",
+		"demo": "Dùng thử",
+		"sample": "Dữ liệu mẫu · Không truy cập thiết bị",
+		"copy": "Sao chép",
+		"copied": "Đã chép",
+		"manual": "Sao chép thủ công",
+		"save": "Tải xuống",
+		"retry": "Thử lại",
+		"notes": "Ghi chú phát hành"
 	}
 }

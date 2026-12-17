@@ -1,0 +1,264 @@
+.panel {
+	color: var(--ink);
+	background: var(--surface);
+	box-shadow: 0 26px 120px #000a;
+	border: 1px solid #ffffff24;
+	border-radius: 24px;
+	padding: 0;
+	width: min(560px, 94vw);
+	max-width: none;
+	max-height: 90dvh;
+	overflow: hidden;
+}
+.panel[open] {
+	animation: appear 0.28s var(--ease);
+}
+.panel::backdrop {
+	background: #010510b8;
+	backdrop-filter: blur(9px);
+}
+.panel-inner {
+	display: flex;
+	flex-direction: column;
+	max-height: 90dvh;
+}
+.panel-head,
+.version-info,
+.download-list :where(li) a,
+.reader-bar,
+.handbook :where(nav) button,
+.save-zip,
+.download-empty button {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+.panel-head {
+	justify-content: space-between;
+	padding: 20px 25px;
+	border-bottom: 1px solid var(--line);
+}
+.panel-head h2 {
+	font-size: 23px;
+	letter-spacing: -0.035em;
+}
+.panel-head button {
+	display: grid;
+	place-items: center;
+	padding: 9px;
+	border-radius: 50%;
+	background: #ffffff0c;
+}
+.download-list,
+.reader {
+	overflow: auto;
+	overscroll-behavior: contain;
+	scrollbar-width: thin;
+}
+.download-list {
+	padding: 23px 25px;
+}
+.version-info {
+	color: var(--muted);
+	font-size: 13px;
+	flex-wrap: wrap;
+	margin-bottom: 20px;
+}
+.version-info strong {
+	color: var(--ink);
+}
+.download-list ul {
+	list-style: none;
+	display: grid;
+	gap: 12px;
+}
+.download-list :where(li) a {
+	background: #ffffff05;
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	padding: 18px;
+	line-height: 1.4;
+	font-size: 15px;
+	overflow-wrap: anywhere;
+}
+.download-list :where(li) a > div {
+	flex: 1;
+	min-width: 0;
+}
+.download-list li:first-child a {
+	background: #1956c632;
+	border-color: #3876d6;
+}
+.download-list :where(li) a:hover {
+	background: #275cc544;
+	border-color: var(--blue);
+	transform: translateY(-2px);
+}
+.download-list small {
+	display: block;
+	color: #b1c2da;
+	margin-top: 5px;
+	font-size: 13px;
+}
+.download-list svg {
+	color: var(--blue);
+	flex-shrink: 0;
+}
+.download-list details {
+	margin-top: 23px;
+}
+.download-list summary {
+	font-size: 14px;
+}
+:where(.download-list) .prose {
+	padding: 8px 0 0;
+}
+.download-empty {
+	display: grid;
+	gap: 14px;
+	justify-items: start;
+}
+.download-empty a,
+.download-empty button,
+.save-zip,
+.prose button {
+	font-size: 14px;
+	color: var(--blue);
+}
+.docs {
+	width: min(1030px, 94vw);
+}
+.handbook {
+	display: grid;
+	grid-template-columns: 235px minmax(0, 1fr);
+	height: min(670px, 74dvh);
+	min-height: 0;
+	grid-template-rows: minmax(0, 1fr);
+}
+.handbook nav {
+	padding: 18px 12px;
+	overflow: auto;
+	border-inline-end: 1px solid var(--line);
+}
+.handbook :where(nav) button {
+	width: 100%;
+	border-radius: 12px;
+	text-align: start;
+	padding: 13px;
+	font-size: 14px;
+	color: var(--muted);
+	line-height: 1.5;
+}
+.handbook nav svg {
+	flex-shrink: 0;
+}
+.handbook :where(nav) button:hover,
+.panel-head button:hover {
+	background: #ffffff0b;
+}
+.handbook :where(nav) button[aria-pressed="true"] {
+	background: #2267ef26;
+	color: #abcfff;
+}
+.reader {
+	background: #0a1221;
+	animation: appear 0.25s var(--ease);
+}
+.reader-bar {
+	background: var(--surface);
+	border-bottom: 1px solid var(--line);
+	padding: 12px 18px;
+	position: sticky;
+	top: 0;
+	font: 13px var(--mono);
+	flex-wrap: wrap;
+	overflow-wrap: anywhere;
+}
+.reader-bar select {
+	max-width: 100%;
+	font-size: 12px;
+	padding: 6px 0;
+}
+.reader-bar b {
+	font-weight: 500;
+}
+.save-zip {
+	padding: 15px 22px;
+}
+.prose {
+	padding: 24px 32px;
+	font-size: 15px;
+	line-height: 1.7;
+	color: #c3d0e4;
+	overflow-wrap: anywhere;
+}
+.prose p {
+	color: inherit;
+	margin-block: 14px;
+}
+.prose li {
+	margin-block: 6px;
+}
+.prose ul {
+	padding-left: 22px;
+}
+.prose h3,
+.prose h4 {
+	font-size: 20px;
+	letter-spacing: -0.03em;
+	color: var(--ink);
+	margin: 30px 0 12px;
+}
+.prose h3:first-child {
+	margin-top: 0;
+}
+.prose code {
+	font: 0.92em / 1.7 var(--mono);
+	color: #a9d4ff;
+}
+.prose button {
+	text-align: start;
+	overflow-wrap: anywhere;
+}
+.prose button:hover {
+	text-decoration: underline;
+}
+@media (max-width: 740px) {
+	.panel-head {
+		padding: 14px 16px;
+	}
+	.panel-head h2 {
+		font-size: 19px;
+	}
+	.handbook {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto minmax(0, 1fr);
+	}
+	.handbook nav {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		padding: 6px;
+		max-height: 24dvh;
+	}
+	.handbook :where(nav) button {
+		font-size: 12px;
+		padding: 8px;
+		gap: 6px;
+		overflow-wrap: anywhere;
+	}
+	.prose,
+	.download-list {
+		padding: 16px;
+		font-size: 14px;
+	}
+	.download-list :where(li) a {
+		padding: 13px;
+		font-size: 14px;
+	}
+	.asset-icon {
+		display: none;
+	}
+	.reader-bar {
+		gap: 4px;
+	}
+}

@@ -2,6 +2,7 @@ import { expect, type Page, test } from "@playwright/test";
 
 const releaseStub = {
 	tag_name: "v9.9.9-e2e",
+	body: "### New clock",
 	name: "HTWind 9.9.9 (e2e)",
 	published_at: "2026-01-02T12:00:00Z",
 	html_url: "https://github.com/sametcn99/HTWind/releases/tag/v9.9.9-e2e",
@@ -10,13 +11,15 @@ const releaseStub = {
 			id: 1,
 			name: "HTWind-Setup-9.9.9.exe",
 			size: 1048576,
-			browser_download_url: "https://example.com/HTWind-Setup-9.9.9.exe",
+			browser_download_url:
+				"https://github.com/sametcn99/HTWind/releases/download/v9.9.9-e2e/HTWind-Setup-9.9.9.exe",
 		},
 		{
 			id: 2,
 			name: "HTWind-Portable-9.9.9.zip",
 			size: 524288,
-			browser_download_url: "https://example.com/HTWind-Portable-9.9.9.zip",
+			browser_download_url:
+				"https://github.com/sametcn99/HTWind/releases/download/v9.9.9-e2e/HTWind-Portable-9.9.9.zip",
 		},
 	],
 };
@@ -36,61 +39,46 @@ test.describe("HTWind landing site", () => {
 		await stubGitHubRelease(page);
 	});
 
-	test("release API failure keeps the page usable and falls back to the release feed", async ({
+	test("retry a failed release lookup without leaving the page", async ({
 		page,
 	}) => {
-		await page.route("**/api.github.com/**", (route) =>
-			route.fulfill({ status: 503, body: "unavailable" }),
+		await page.route(
+			"**/api.github.com/**",
+			(route) => route.fulfill({ status: 503, body: "unavailable" }),
+			{ times: 1 },
 		);
 		await page.goto("/en/");
-
-		await expect(
-			page.getByText("Release info unavailable", { exact: true }),
-		).toBeVisible();
-		await expect(page.locator(".download-toggle")).toBeDisabled();
-		await expect(page.locator(".button-primary")).toHaveAttribute(
+		await page.locator(".button-primary").click();
+		await expect(page.locator("dialog .download-empty a")).toHaveAttribute(
 			"href",
 			"https://github.com/sametcn99/HTWind/releases",
 		);
-		await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+		await page.getByRole("button", { name: "Retry" }).click();
+		await expect(page.locator(".download-list li")).toHaveCount(2);
 	});
 
 	test("malformed release assets cannot crash the page or expose downloads", async ({
 		page,
 	}) => {
-		const pageErrors: string[] = [];
-		page.on("pageerror", (error) => pageErrors.push(error.message));
+		const errors: string[] = [];
+		page.on("pageerror", (error) => errors.push(error.message));
 		await page.route("**/api.github.com/**", (route) =>
-			route.fulfill({
-				status: 200,
-				contentType: "application/json",
-				body: JSON.stringify({ ...releaseStub, assets: [null] }),
-			}),
+			route.fulfill({ json: { ...releaseStub, assets: [null] } }),
 		);
 		await page.goto("/en/");
-
-		await expect(
-			page.getByText("Release info unavailable", { exact: true }),
-		).toBeVisible();
-		await expect(page.locator(".download-toggle")).toBeDisabled();
-		await expect(page.locator(".button-primary")).toHaveAttribute(
-			"href",
-			"https://github.com/sametcn99/HTWind/releases",
+		await page.locator(".button-primary").click();
+		await expect(page.locator("dialog .download-empty")).toContainText(
+			"Release info unavailable",
 		);
-		expect(pageErrors).toEqual([]);
+		await expect(page.locator("dialog [download]")).toHaveCount(0);
+		expect(errors).toEqual([]);
 	});
 
 	test("cached downloads remain available after reload when GitHub is unavailable", async ({
 		page,
 	}) => {
 		await page.goto("/en/");
-		const toggle = page.locator(".download-toggle");
-		await expect(toggle).toBeEnabled();
-		await expect(page.locator(".button-primary")).toHaveAttribute(
-			"href",
-			"https://example.com/HTWind-Setup-9.9.9.exe",
-		);
-
+		await expect(page.locator(".version")).toHaveText(releaseStub.tag_name);
 		await page.route("**/api.github.com/**", (route) =>
 			route.fulfill({ status: 429, body: "rate limited" }),
 		);
@@ -100,44 +88,103 @@ test.describe("HTWind landing site", () => {
 		);
 		await page.reload();
 		await refresh;
-		await expect(toggle).toBeEnabled();
-		await toggle.click();
-		await expect(
-			page.getByRole("link", { name: /HTWind-Setup-9.9.9.exe/ }),
-		).toBeVisible();
+		await page.locator(".release").click();
+		await expect(page.locator("dialog [download]")).toHaveCount(2);
 	});
 
-	test("download disclosure supports keyboard opening, Escape, and outside dismissal", async ({
+	test("download dialog supports keyboard, Escape, outside dismissal and notes", async ({
 		page,
 	}) => {
 		await page.goto("/en/");
-		const toggle = page.locator(".download-toggle");
-		await expect(toggle).toBeEnabled();
-		await toggle.focus();
+		const trigger = page.locator(".button-primary");
+		await trigger.focus();
 		await page.keyboard.press("Enter");
-		await expect(toggle).toHaveAttribute("aria-expanded", "true");
-		await expect(
-			page.getByRole("link", { name: /HTWind-Setup-9.9.9.exe/ }),
-		).toBeVisible();
-
+		const dialog = page.locator("dialog.downloads");
+		await expect(dialog).toBeVisible();
+		await dialog.locator("summary").click();
+		await expect(dialog.locator(".prose")).toContainText("New clock");
 		await page.keyboard.press("Escape");
-		await expect(toggle).toHaveAttribute("aria-expanded", "false");
-		await expect(toggle).toBeFocused();
-
-		await toggle.click();
-		await page.getByRole("heading", { level: 1 }).click();
-		await expect(toggle).toHaveAttribute("aria-expanded", "false");
+		await expect(dialog).toBeHidden();
+		await expect(trigger).toBeFocused();
+		await trigger.click();
+		await page.mouse.click(5, 5);
+		await expect(dialog).toBeHidden();
 	});
 
-	test("primary download links directly to the installer", async ({ page }) => {
+	test("choose and download each latest asset in the current tab", async ({
+		page,
+	}) => {
 		await page.goto("/en/");
-		const installerLink = page.locator(".button-primary");
-		await expect(installerLink).toHaveAttribute(
-			"href",
-			"https://example.com/HTWind-Setup-9.9.9.exe",
+		await page.locator(".button-primary").click();
+		for (const asset of releaseStub.assets) {
+			await page.route(asset.browser_download_url, (route) =>
+				route.fulfill({
+					headers: {
+						"Content-Disposition": `attachment; filename="${asset.name}"`,
+					},
+					contentType: "application/octet-stream",
+					body: "test download",
+				}),
+			);
+			const link = page.getByRole("link", { name: new RegExp(asset.name) });
+			await expect(link).toHaveAttribute("href", asset.browser_download_url);
+			await expect(link).not.toHaveAttribute("target", "_blank");
+			const download = page.waitForEvent("download");
+			await link.click();
+			expect((await download).suggestedFilename()).toBe(asset.name);
+			await expect(page).toHaveURL(/\/en\/$/);
+			expect(page.context().pages()).toHaveLength(1);
+		}
+	});
+
+	test("guide, schema, package and generator stay on site", async ({
+		page,
+	}) => {
+		await page.goto("/en/");
+		await page.locator(".button-docs").click();
+		const docs = page.locator(".handbook");
+		await expect(docs.locator("article")).toContainText("Host Bridge API");
+		await docs.getByRole("button", { name: "Package schema" }).click();
+		await expect(docs.locator("code")).toContainText("widgetItem");
+		await docs.getByRole("button", { name: "Multi-widget example" }).click();
+		await expect(docs.locator("option")).toHaveCount(7);
+		await docs.locator("select").selectOption("widgets/focus-timer/app.js");
+		await expect(docs.locator("code")).toContainText("function");
+		const zip = page.waitForEvent("download");
+		await docs.locator(".save-zip").click();
+		expect((await zip).suggestedFilename()).toBe("multi-widget-package.zip");
+		await docs.getByRole("button", { name: /Widget Generator/ }).click();
+		await expect(docs.locator("code")).toContainText("System Prompt");
+		await expect(docs.locator("a")).toHaveCount(0);
+		await page.keyboard.press("Escape");
+		await expect(page.locator(".button-docs")).toBeFocused();
+	});
+
+	test("live template is sandboxed and source downloads are original", async ({
+		page,
+	}) => {
+		await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+		await page.goto("/en/");
+		await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
+		const demo = page.locator(".demo");
+		await demo.scrollIntoViewIfNeeded();
+		await expect(demo.locator("iframe")).toHaveAttribute(
+			"sandbox",
+			"allow-scripts",
 		);
-		await expect(installerLink).toHaveAttribute("target", "_blank");
-		await expect(installerLink).toHaveAttribute("rel", /noopener noreferrer/);
+		const frame = page.frameLocator(".demo iframe");
+		await expect(frame.locator("#time")).toHaveText(/\d+:\d+:\d+/);
+		await demo.locator("select").selectOption({ label: "Tic Tac Toe" });
+		await frame.locator("#board > *").first().click();
+		await expect(frame.locator("#board")).toContainText("X");
+		await demo.locator("select").selectOption({ label: "Weather Widget" });
+		await expect(frame.locator("#temp")).toHaveText("18 C");
+		await demo.getByRole("button", { name: "View source" }).click();
+		await expect(demo.locator("code")).toContainText("api.open-meteo.com");
+		await expect(demo.locator("code")).not.toContainText("HTWind-Demo");
+		const file = page.waitForEvent("download");
+		await demo.getByRole("button", { name: "Download weather.html" }).click();
+		expect((await file).suggestedFilename()).toBe("weather.html");
 	});
 
 	test("root redirects to the default locale and renders", async ({ page }) => {

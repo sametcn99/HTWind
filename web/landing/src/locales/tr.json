@@ -64,7 +64,7 @@
 			"viewLarger": "Görseli büyüt: {alt}"
 		},
 		"widgets": {
-			"promptLabel": "HTWind Widget Generator Prompt"
+			"promptLabel": "Widget oluşturma istemi"
 		},
 		"packages": {
 			"schemaLabel": "Paket şeması",
@@ -227,7 +227,7 @@
 		"library": "Kitaplık",
 		"gallery": "Galeri",
 		"settings": "Ayarlar",
-		"widgetsHeading": "Bir şablonla başla.",
+		"widgetsHeading": "Bir widget dene.",
 		"buildHeading": "Kendi widget’ını geliştir.",
 		"buildDescription": "HTML, CSS ve JavaScript ile widget yaz. Uygulamada düzenle, değişiklikleri anında gör ve paket olarak paylaş.",
 		"docs": "Dokümantasyonu oku",
@@ -244,6 +244,15 @@
 		"resetLayout": "Düzeni sıfırla",
 		"play": "Oynat",
 		"pause": "Duraklat",
-		"weather": "Parçalı bulutlu"
+		"weather": "Parçalı bulutlu",
+		"guide": "Rehber",
+		"demo": "Canlı demo",
+		"sample": "Örnek veriler · Cihazına erişilmez",
+		"copy": "Kopyala",
+		"copied": "Kopyalandı",
+		"manual": "Seçip elle kopyala",
+		"save": "İndir",
+		"retry": "Tekrar dene",
+		"notes": "Sürüm notları"
 	}
 }

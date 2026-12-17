@@ -1,24 +1,19 @@
-import { ArrowDown, ChevronRight } from "lucide-react";
-import { RELEASES_URL } from "../../config/constants";
-import type { GitHubReleaseAsset } from "../../config/types";
+import { ArrowDown, ChevronDown, ChevronRight } from "lucide-react";
 import { useLocale } from "../../i18n/LocaleContext";
 import { Desktop } from "./Desktop";
-import { DownloadMenu } from "./DownloadMenu";
 
 type HeroSectionProps = {
 	isLoadingRelease: boolean;
 	releaseText: string;
 	releaseDate: string;
-	latestReleaseUrl?: string;
-	latestAssets: GitHubReleaseAsset[];
+	openDownloads: () => void;
 };
 
 export function HeroSection({
 	isLoadingRelease,
 	releaseText,
 	releaseDate,
-	latestReleaseUrl,
-	latestAssets,
+	openDownloads,
 }: HeroSectionProps) {
 	const {
 		messages: { design },
@@ -27,11 +22,11 @@ export function HeroSection({
 	return (
 		<section className="hero" aria-labelledby="hero-heading">
 			<div className="hero-copy wrap">
-				<a
+				<button
+					type="button"
 					className="release"
-					href={latestReleaseUrl ?? RELEASES_URL}
-					target="_blank"
-					rel="noopener noreferrer"
+					aria-haspopup="dialog"
+					onClick={openDownloads}
 					title={releaseDate}
 				>
 					<span className="status-dot" />
@@ -43,16 +38,31 @@ export function HeroSection({
 						{releaseText}
 					</span>
 					<ChevronRight size={14} />
-				</a>
+				</button>
 				<h1 id="hero-heading">
 					{intro} <em>{accent}</em>
 				</h1>
 				<p className="hero-description">{design.heroDescription}</p>
 				<div className="actions">
-					<DownloadMenu
-						isLoadingRelease={isLoadingRelease}
-						latestAssets={latestAssets}
-					/>
+					<button
+						type="button"
+						className="button button-primary"
+						onClick={openDownloads}
+						aria-haspopup="dialog"
+					>
+						<svg
+							width="17"
+							height="17"
+							viewBox="0 0 17 17"
+							fill="currentColor"
+							aria-hidden="true"
+							focusable="false"
+						>
+							<path d="M0 0h8v8H0zM9 0h8v8H9zM0 9h8v8H0zM9 9h8v8H9z" />
+						</svg>
+						{design.download}
+						<ChevronDown size={16} />
+					</button>
 					<a className="button secondary" href="#explore">
 						{design.navExplore}
 						<ArrowDown size={17} />

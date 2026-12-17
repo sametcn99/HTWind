@@ -1,0 +1,140 @@
+.demo {
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 24px;
+	overflow: hidden;
+}
+.demo-toolbar,
+.demo-picker,
+.demo-status,
+.demo-status > span,
+.file-actions,
+.file-actions button {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.demo-toolbar,
+.demo-status {
+	justify-content: space-between;
+	flex-wrap: wrap;
+	padding: 14px 22px;
+}
+.demo-picker {
+	max-width: 100%;
+	flex: 1;
+}
+.demo-picker button,
+.file-actions button {
+	padding: 10px;
+	border-radius: 12px;
+	background: #ffffff09;
+	color: #deebff;
+	line-height: 1;
+}
+.demo-picker button {
+	display: grid;
+	place-items: center;
+}
+.demo-picker select {
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	background: #0b1426;
+	padding: 10px 6px;
+	min-width: 0;
+	font-weight: 550;
+}
+.demo-picker option,
+.reader-bar option {
+	background: var(--surface);
+}
+.demo-picker button:hover,
+.file-actions button:hover {
+	background: #ffffff18;
+}
+.demo-stage {
+	display: grid;
+	place-items: center;
+	height: 455px;
+	background:
+		linear-gradient(#0b183ca6, #08112496),
+		url(/alpine.webp) center / cover;
+	overflow: hidden;
+}
+.demo-stage iframe {
+	border: 0;
+	width: min(530px, 94%);
+	height: 410px;
+	animation: appear 0.35s var(--ease);
+	border-radius: 16px;
+	box-shadow: 0 18px 55px #0006;
+}
+.demo-stage .demo-clock,
+.demo-stage .demo-weather {
+	width: min(360px, 90%);
+	height: 170px;
+}
+.demo-stage .demo-tictactoe {
+	width: min(340px, 90%);
+	height: 375px;
+}
+.demo-stage .demo-visualizer,
+.demo-stage .demo-spotify-visualizer,
+.demo-stage .demo-media-controls,
+.demo-stage .demo-system-time {
+	height: 210px;
+}
+.demo-stage pre,
+.reader pre,
+.prose pre {
+	margin: 0;
+	background: #080e1c;
+	color: #c1dbff;
+	font: 13px / 1.7 var(--mono);
+	tab-size: 2;
+	overflow: auto;
+	padding: 22px;
+	max-width: 100%;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+.demo-stage pre {
+	width: 100%;
+	height: 455px;
+}
+.demo-stage {
+	grid-template-columns: minmax(0, 1fr);
+}
+.demo-status {
+	font-size: 13px;
+	color: var(--muted);
+}
+.file-actions {
+	margin-inline-start: auto;
+	font:
+		500 13px "Inter Variable",
+		sans-serif;
+	flex-wrap: wrap;
+	gap: 5px;
+}
+@media (max-width: 700px) {
+	.demo-toolbar,
+	.demo-status {
+		padding: 12px;
+	}
+	.demo-picker {
+		flex-basis: 100%;
+	}
+	.demo-picker select {
+		flex: 1;
+		width: 0;
+	}
+	.demo-status > span {
+		font-size: 11px;
+	}
+	.demo-stage pre,
+	.reader pre {
+		padding: 15px;
+		font-size: 12px;
+	}
+}

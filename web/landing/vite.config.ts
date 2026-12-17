@@ -23,6 +23,7 @@ export default defineConfig({
 						return "media";
 					}
 
+					if (id.includes("react-markdown")) return "markdown";
 					if (id.includes("i18next")) {
 						return "i18n";
 					}

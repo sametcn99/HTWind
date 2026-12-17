@@ -227,7 +227,7 @@
 		"library": "ライブラリ",
 		"gallery": "ギャラリー",
 		"settings": "設定",
-		"widgetsHeading": "役立つものから始めよう。",
+		"widgetsHeading": "ウィジェットを試す。",
 		"buildHeading": "少しの HTML から。",
 		"buildDescription": "HTML、CSS、JavaScript で作成。アプリ内で編集し、変更をすぐに確認して、パッケージで共有できます。",
 		"docs": "ドキュメントを読む",
@@ -244,6 +244,15 @@
 		"resetLayout": "配置をリセット",
 		"play": "再生",
 		"pause": "一時停止",
-		"weather": "晴れ時々曇り"
+		"weather": "晴れ時々曇り",
+		"guide": "ガイド",
+		"demo": "デモ",
+		"sample": "サンプルデータ・端末へのアクセスなし",
+		"copy": "コピー",
+		"copied": "コピーしました",
+		"manual": "手動でコピー",
+		"save": "ダウンロード",
+		"retry": "再試行",
+		"notes": "リリースノート"
 	}
 }

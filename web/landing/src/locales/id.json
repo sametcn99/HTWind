@@ -227,7 +227,7 @@
 		"library": "Pustaka",
 		"gallery": "Galeri",
 		"settings": "Pengaturan",
-		"widgetsHeading": "Mulai dengan yang berguna.",
+		"widgetsHeading": "Coba widget.",
 		"buildHeading": "Sedikit HTML sudah cukup.",
 		"buildDescription": "Buat widget dengan HTML, CSS, dan JavaScript. Edit di aplikasi, lihat perubahan langsung, lalu bagikan sebagai paket.",
 		"docs": "Baca dokumentasi",
@@ -244,6 +244,15 @@
 		"resetLayout": "Atur ulang",
 		"play": "Putar",
 		"pause": "Jeda",
-		"weather": "Berawan"
+		"weather": "Berawan",
+		"guide": "Panduan",
+		"demo": "Demo",
+		"sample": "Data contoh · Tanpa akses perangkat",
+		"copy": "Salin",
+		"copied": "Disalin",
+		"manual": "Salin manual",
+		"save": "Unduh",
+		"retry": "Coba lagi",
+		"notes": "Catatan rilis"
 	}
 }

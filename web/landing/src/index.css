@@ -2,15 +2,17 @@
 @import "@fontsource/instrument-serif/400-italic.css";
 :root {
 	font-family: "Inter Variable", "Segoe UI", sans-serif;
-	color: #101929;
-	background: #fff;
-	color-scheme: light;
+	color: #f2f6ff;
+	background: var(--page);
+	color-scheme: dark;
+	--surface: #111b2d;
+	--page: #080e1b;
 	font-synthesis: none;
 	-webkit-font-smoothing: antialiased;
-	--ink: #101929;
-	--muted: #536177;
-	--line: #dce3ec;
-	--blue: #165dec;
+	--ink: #f2f6ff;
+	--muted: #acbad1;
+	--line: #26334b;
+	--blue: #80b6ff;
 	--mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
 	--shadow: 0 4px 10px #0d2c5b08, 0 1px 2px #0d2c5b0d;
 	--ease: cubic-bezier(0.2, 0.8, 0.25, 1);
@@ -71,7 +73,7 @@ select {
 	outline-offset: 4px;
 }
 ::selection {
-	background: #c3e0ff;
+	background: #7cb6fc;
 	color: #081f52;
 }
 img {

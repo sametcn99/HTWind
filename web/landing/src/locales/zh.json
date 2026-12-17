@@ -227,7 +227,7 @@
 		"library": "组件库",
 		"gallery": "组件画廊",
 		"settings": "设置",
-		"widgetsHeading": "从实用的小组件开始。",
+		"widgetsHeading": "试用小组件。",
 		"buildHeading": "一点 HTML，就能开始。",
 		"buildDescription": "用 HTML、CSS 和 JavaScript 编写小组件。在应用中编辑、实时预览，并打包分享。",
 		"docs": "阅读文档",
@@ -244,6 +244,15 @@
 		"resetLayout": "重置布局",
 		"play": "播放",
 		"pause": "暂停",
-		"weather": "多云"
+		"weather": "多云",
+		"guide": "文档",
+		"demo": "实时演示",
+		"sample": "示例数据 · 不访问设备",
+		"copy": "复制",
+		"copied": "已复制",
+		"manual": "请手动复制",
+		"save": "下载",
+		"retry": "重试",
+		"notes": "发行说明"
 	}
 }

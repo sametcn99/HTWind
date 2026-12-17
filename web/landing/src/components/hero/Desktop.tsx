@@ -81,15 +81,15 @@ function SystemStats() {
 			>
 				<defs>
 					<linearGradient id="usage" x2="0" y2="1">
-						<stop stopColor="#2175ff" stopOpacity=".42" />
-						<stop offset="1" stopColor="#2175ff" stopOpacity="0" />
+						<stop stopColor="#4a98ff" stopOpacity=".42" />
+						<stop offset="1" stopColor="#4a98ff" stopOpacity="0" />
 					</linearGradient>
 				</defs>
 				<path d={`${curve} V60H0Z`} fill="url(#usage)" />
 				<path
 					d={curve}
 					fill="none"
-					stroke="#1464f6"
+					stroke="#79b4ff"
 					strokeWidth="2.2"
 					strokeLinejoin="round"
 				/>

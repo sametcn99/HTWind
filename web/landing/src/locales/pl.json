@@ -227,7 +227,7 @@
 		"library": "Biblioteka",
 		"gallery": "Galeria",
 		"settings": "Ustawienia",
-		"widgetsHeading": "Zacznij od czegoś przydatnego.",
+		"widgetsHeading": "Wypróbuj widżet.",
 		"buildHeading": "Wystarczy trochę HTML.",
 		"buildDescription": "Twórz widżety w HTML, CSS i JavaScript. Edytuj je w aplikacji, oglądaj zmiany na żywo i udostępniaj jako pakiet.",
 		"docs": "Czytaj dokumentację",
@@ -244,6 +244,15 @@
 		"resetLayout": "Przywróć układ",
 		"play": "Odtwórz",
 		"pause": "Wstrzymaj",
-		"weather": "Małe zachmurzenie"
+		"weather": "Małe zachmurzenie",
+		"guide": "Poradnik",
+		"demo": "Demo",
+		"sample": "Dane przykładowe · Bez dostępu do urządzenia",
+		"copy": "Kopiuj",
+		"copied": "Skopiowano",
+		"manual": "Skopiuj ręcznie",
+		"save": "Pobierz",
+		"retry": "Ponów",
+		"notes": "Informacje o wersji"
 	}
 }

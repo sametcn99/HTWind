@@ -67,8 +67,8 @@
 			"promptLabel": "HTWind Widget Generator Prompt"
 		},
 		"packages": {
-			"schemaLabel": "schema file",
-			"exampleLabel": "multi-widget example package"
+			"schemaLabel": "Package schema",
+			"exampleLabel": "Multi-widget example"
 		},
 		"support": {
 			"heading": "Support the developer"
@@ -227,7 +227,7 @@
 		"library": "Library",
 		"gallery": "Gallery",
 		"settings": "Settings",
-		"widgetsHeading": "Start with a template.",
+		"widgetsHeading": "Try a widget.",
 		"buildHeading": "Build your own widget.",
 		"buildDescription": "Write a widget in HTML, CSS, and JavaScript. Edit it in the app, see changes live, and share it as a package.",
 		"docs": "Read the docs",
@@ -244,6 +244,15 @@
 		"resetLayout": "Reset layout",
 		"play": "Play",
 		"pause": "Pause",
-		"weather": "Partly cloudy"
+		"weather": "Partly cloudy",
+		"guide": "Docs",
+		"demo": "Live demo",
+		"sample": "Sample data · No device access",
+		"copy": "Copy",
+		"copied": "Copied",
+		"manual": "Select and copy manually",
+		"save": "Download",
+		"retry": "Retry",
+		"notes": "Release notes"
 	}
 }

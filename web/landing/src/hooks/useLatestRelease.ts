@@ -9,6 +9,7 @@ import { isGitHubRelease } from "../lib/releases";
 import { readCachedRelease, writeCachedRelease } from "../lib/storage";
 
 export function useLatestRelease(locale: LocaleCode, messages: LocaleMessages) {
+	const [attempt, setAttempt] = useState(0);
 	const [latestRelease, setLatestRelease] = useState<GitHubRelease | null>(() =>
 		readCachedRelease(),
 	);
@@ -23,7 +24,10 @@ export function useLatestRelease(locale: LocaleCode, messages: LocaleMessages) {
 		async function loadLatestRelease(): Promise<void> {
 			try {
 				const response = await fetch(LATEST_RELEASE_API_URL, {
-					signal: abortController.signal,
+					signal: AbortSignal.any([
+						abortController.signal,
+						AbortSignal.timeout(12000),
+					]),
 					headers: {
 						Accept: "application/vnd.github+json",
 					},
@@ -55,14 +59,14 @@ export function useLatestRelease(locale: LocaleCode, messages: LocaleMessages) {
 			() => {
 				void loadLatestRelease();
 			},
-			cachedRelease ? 1200 : 350,
+			attempt ? 0 : cachedRelease ? 1200 : 350,
 		);
 
 		return () => {
 			window.clearTimeout(fetchTimer);
 			abortController.abort();
 		};
-	}, []);
+	}, [attempt]);
 
 	const releaseText = useMemo(() => {
 		if (isLoadingRelease) {
@@ -107,11 +111,17 @@ export function useLatestRelease(locale: LocaleCode, messages: LocaleMessages) {
 		}
 
 		return latestRelease.assets.filter((asset) =>
-			Boolean(asset.browser_download_url),
+			asset.browser_download_url.startsWith(
+				"https://github.com/sametcn99/HTWind/releases/download/",
+			),
 		);
 	}, [latestRelease]);
 
 	return {
+		retry: () => {
+			setIsLoadingRelease(true);
+			setAttempt((n) => n + 1);
+		},
 		latestRelease,
 		isLoadingRelease,
 		releaseText,

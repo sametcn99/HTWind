@@ -1,6 +1,9 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import i18n from "./i18n/setup";
 import "./App.css";
+
+import { Dialog } from "./components/Dialog";
+import { Downloads } from "./components/hero/Downloads";
 import { HeroSection } from "./components/hero/HeroSection";
 import { Banner } from "./components/layout/Banner";
 import { Footer } from "./components/layout/Footer";
@@ -26,6 +29,7 @@ import {
 import { getLocaleMessages } from "./i18n/resources";
 import { readSavedLocale, writeSavedLocale } from "./lib/storage";
 
+const Handbook = lazy(() => import("./components/Handbook"));
 function getResolvedLocale(): LocaleCode {
 	return (
 		normalizeLocale(i18n.resolvedLanguage ?? i18n.language) ?? DEFAULT_LOCALE
@@ -38,13 +42,10 @@ function App() {
 	const [selectedImage, setSelectedImage] = useState<ScreenshotItem | null>(
 		null,
 	);
-	const {
-		latestRelease,
-		isLoadingRelease,
-		releaseText,
-		releaseDate,
-		latestAssets,
-	} = useLatestRelease(locale, messages);
+	const release = useLatestRelease(locale, messages);
+	const [panel, setPanel] = useState<"docs" | "downloads" | null>(null);
+	const openDocs = () => setPanel("docs");
+	const openDownloads = () => setPanel("downloads");
 
 	useHeadMetadata(locale, messages);
 
@@ -107,22 +108,40 @@ function App() {
 				<a href="#main-content" className="skip-link">
 					{messages.a11y.skipToContent}
 				</a>
-				<Banner />
+				<Banner openDocs={openDocs} />
 				<main id="main-content" tabIndex={-1}>
 					<HeroSection
-						isLoadingRelease={isLoadingRelease}
-						releaseText={releaseText}
-						releaseDate={releaseDate}
-						latestReleaseUrl={latestRelease?.html_url}
-						latestAssets={latestAssets}
+						isLoadingRelease={release.isLoadingRelease}
+						releaseText={release.releaseText}
+						releaseDate={release.releaseDate}
+						openDownloads={openDownloads}
 					/>
 					<ProductFacts />
 					<AppShowcase onSelectImage={setSelectedImage} />
 					<WidgetCollection />
-					<BuilderSection />
+					<BuilderSection openDocs={openDocs} />
 					<FaqSection />
 				</main>
-				<Footer />
+				<Footer openDownloads={openDownloads} />
+				{panel && (
+					<Dialog
+						name={panel}
+						title={
+							panel === "docs"
+								? messages.design.navBuild
+								: messages.design.download
+						}
+						close={() => setPanel(null)}
+					>
+						{panel === "docs" ? (
+							<Suspense fallback={<progress />}>
+								<Handbook />
+							</Suspense>
+						) : (
+							<Downloads {...release} />
+						)}
+					</Dialog>
+				)}
 				<ScreenshotLightbox
 					selectedImage={selectedImage}
 					onClose={() => setSelectedImage(null)}

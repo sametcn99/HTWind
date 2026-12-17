@@ -22,12 +22,12 @@
 	position: relative;
 	z-index: 1;
 	pointer-events: none;
-	border: 1px solid #ffffffba;
+	border: 1px solid #c7dcff40;
 	box-shadow:
-		inset 0 1px 1px #fff8,
+		inset 0 1px 1px #ffffff15,
 		0 13px 36px #0c2a5821,
 		0 2px 5px #2b477512;
-	background: linear-gradient(130deg, #ffffffdf, #ffffff9c);
+	background: linear-gradient(130deg, #20304ac9, #0b1429ca);
 	backdrop-filter: blur(22px) saturate(125%);
 	padding: 1.12em 1.3em;
 	border-radius: 1.45em;
@@ -110,7 +110,7 @@
 .glass span {
 	display: block;
 	font-size: 0.83em;
-	color: #465771;
+	color: #c1d0e7;
 	letter-spacing: -0.02em;
 	font-weight: 480;
 }
@@ -168,7 +168,7 @@
 	margin-left: auto;
 	background: var(--ink);
 	border-radius: 50%;
-	color: white;
+	color: #0d1932;
 	width: 2.35em;
 	aspect-ratio: 1;
 	justify-content: center;
@@ -184,7 +184,7 @@
 .wave i {
 	width: 1.28%;
 	max-height: 100%;
-	background: #2468fa;
+	background: var(--blue);
 	border-radius: 10px;
 }
 .wave i:nth-child(n + 18) {
@@ -226,7 +226,7 @@
 .meter {
 	flex: 1;
 	height: 6px;
-	background: linear-gradient(to right, #387afb 48%, #809dc840 48%);
+	background: linear-gradient(to right, #74b1ff 48%, #809dc840 48%);
 	border-radius: 10px;
 }
 .hint,
@@ -250,7 +250,7 @@
 	border-radius: 40px;
 }
 .hint button:hover {
-	background: var(--ink);
+	background: #1f3a68;
 }
 @media (max-width: 900px) {
 	.stage {

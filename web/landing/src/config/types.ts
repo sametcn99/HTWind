@@ -7,6 +7,7 @@ export type GitHubReleaseAsset = {
 
 export type GitHubRelease = {
 	tag_name: string;
+	body?: string | null;
 	name: string | null;
 	published_at: string | null;
 	html_url: string;
