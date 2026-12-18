@@ -1,5 +1,5 @@
 .demo {
-	background: var(--surface);
+	background: #101a2b55;
 	border: 1px solid var(--line);
 	border-radius: 24px;
 	overflow: hidden;
@@ -16,6 +16,7 @@
 }
 .demo-toolbar,
 .demo-status {
+	background: var(--surface);
 	justify-content: space-between;
 	flex-wrap: wrap;
 	padding: 14px 22px;
@@ -56,9 +57,7 @@
 	display: grid;
 	place-items: center;
 	height: 455px;
-	background:
-		linear-gradient(#0b183ca6, #08112496),
-		url(/alpine.webp) center / cover;
+	background: linear-gradient(#24519133, #07132322);
 	overflow: hidden;
 }
 .demo-stage iframe {

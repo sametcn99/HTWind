@@ -446,3 +446,69 @@ test.describe("Interactive preview", () => {
 		await expect(page.getByRole("navigation")).toBeHidden();
 	});
 });
+
+test.describe("Alpine scenery", () => {
+	test.beforeEach(async ({ page }) => {
+		await stubGitHubRelease(page);
+	});
+	async function scrollToProgress(page: Page, progress: number) {
+		await page.evaluate(
+			(fraction) =>
+				window.scrollTo({
+					top: (document.documentElement.scrollHeight - innerHeight) * fraction,
+					behavior: "instant",
+				}),
+			progress,
+		);
+	}
+	const displacement = (page: Page) =>
+		page
+			.locator(".facet")
+			.evaluateAll((items) =>
+				items.map((el) =>
+					Math.round(new DOMMatrix(getComputedStyle(el).transform).m42),
+				),
+			);
+
+	test("the panorama separates, reverses, and rejoins at both ends", async ({
+		page,
+	}) => {
+		await page.emulateMedia({ reducedMotion: "no-preference" });
+		await page.goto("/en/");
+		await expect(page.locator(".facet")).toHaveCount(7);
+		const aligned = Array(7).fill(0);
+		await expect.poll(() => displacement(page)).toEqual(aligned);
+		for (const progress of [0.1, 0.43, 0.78, 0.91]) {
+			await scrollToProgress(page, progress);
+			await expect
+				.poll(async () => {
+					const [a, b] = await displacement(page);
+					return a * b;
+				})
+				.toBeLessThan(0);
+		}
+		await scrollToProgress(page, 1);
+		await expect.poll(() => displacement(page)).toEqual(aligned);
+		await scrollToProgress(page, 0.1);
+		await expect
+			.poll(async () => (await displacement(page))[0])
+			.toBeLessThan(-20);
+		await scrollToProgress(page, 0);
+		await expect.poll(() => displacement(page)).toEqual(aligned);
+	});
+
+	test("reduced motion keeps the panorama static on mobile", async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		await page.emulateMedia({ reducedMotion: "reduce" });
+		await page.goto("/tr/");
+		await expect(page.locator(".panorama")).toHaveCSS("animation-name", "none");
+		await scrollToProgress(page, 0.43);
+		await expect(page.locator(".facet").first()).toHaveCSS("transform", "none");
+		await expect(page.locator(".alpine")).toHaveAttribute(
+			"aria-hidden",
+			"true",
+		);
+	});
+});

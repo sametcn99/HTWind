@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import i18n from "./i18n/setup";
 import "./App.css";
 
+import { AlpineBackdrop } from "./components/AlpineBackdrop";
 import { Dialog } from "./components/Dialog";
 import { Downloads } from "./components/hero/Downloads";
 import { HeroSection } from "./components/hero/HeroSection";
@@ -105,6 +106,7 @@ function App() {
 	return (
 		<LocaleProvider locale={locale} changeLocale={changeLocale}>
 			<div className="site" id="top">
+				<AlpineBackdrop />
 				<a href="#main-content" className="skip-link">
 					{messages.a11y.skipToContent}
 				</a>
