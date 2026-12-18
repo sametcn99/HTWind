@@ -78,13 +78,15 @@ export function AlpineBackdrop() {
 					</defs>
 				</svg>
 				<div className="sunrise" />
-				<div className="sun-disc" />
 				<div className="ridge distant" />
 				<div className="ridge west" />
 				<div className="ridge east" />
 				<div className="mist" />
 				<div className="ridge near" />
 			</div>
+			<div className="forest" />
+			<div className="valley-fog" />
+			<div className="lake" />
 		</div>
 	);
 }

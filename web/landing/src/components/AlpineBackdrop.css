@@ -29,25 +29,12 @@
 	box-shadow: inset 9px -5px 0 -2px #ffefd5;
 	filter: drop-shadow(0 0 10px #c8ddff88);
 }
-.sun-disc {
-	position: absolute;
-	width: clamp(44px, 5vw, 98px);
-	aspect-ratio: 1;
-	left: 50%;
-	top: 55%;
-	translate: -50% -50%;
-	border-radius: 50%;
-	background: linear-gradient(#fff5cd, #ffb289);
-	box-shadow:
-		0 0 32px 9px #ffaf79ab,
-		0 0 90px 50px #ffab8052;
-	opacity: 0;
-}
 .panorama {
 	position: absolute;
 	width: 104%;
 	left: -2%;
-	height: clamp(500px, min(51vw, 81svh), 1000px);
+	--depth: clamp(500px, min(51vw, 81svh), 1000px);
+	height: var(--depth);
 	bottom: 0;
 	mask-image: linear-gradient(black 78%, transparent 100%);
 }
@@ -74,6 +61,12 @@
 	background-blend-mode: normal, multiply;
 }
 .distant {
+	mask-image: linear-gradient(
+		90deg,
+		transparent 18%,
+		black 35% 65%,
+		transparent 82%
+	);
 	clip-path: url(#alpine-distant);
 }
 .west {
@@ -105,7 +98,7 @@
 	.panorama {
 		width: 130%;
 		left: -15%;
-		height: min(560px, 65svh);
+		--depth: min(560px, 65svh);
 	}
 	.moon {
 		right: 12%;
@@ -116,7 +109,7 @@
 	.panorama {
 		width: 116%;
 		left: -8%;
-		height: clamp(320px, 51svh, 460px);
+		--depth: clamp(320px, 51svh, 460px);
 	}
 	.moon {
 		right: 6%;
@@ -124,26 +117,62 @@
 		box-shadow: inset 6px -4px 0 -2px #ffefd5;
 	}
 }
-/* Parallax is bounded in pixels, independent of the length of the page. */
+
+/* The forest passes through the frame once, between the summit and the lake. */
+.forest,
+.valley-fog,
+.lake {
+	position: absolute;
+	inset-inline: 0;
+	bottom: 0;
+	opacity: 0;
+	pointer-events: none;
+}
+.forest {
+	height: 115svh;
+	background:
+		linear-gradient(100deg, #09132840, #07132a85 55%, #0b16335c),
+		url(/forest.webp) 30% center / cover no-repeat;
+	mask-image: linear-gradient(transparent, black 33% 76%, transparent);
+}
+.valley-fog {
+	height: 86svh;
+	background:
+		radial-gradient(ellipse 55% 16% at 28% 60%, #8cafdb4a, transparent),
+		radial-gradient(ellipse 65% 12% at 85% 52%, #769ee533, transparent);
+}
+.lake {
+	height: min(84svh, 65vw);
+	background: url(/lake.webp) center / cover no-repeat;
+	mask-image: linear-gradient(transparent, black 45% 84%, transparent);
+}
+@media (max-aspect-ratio: 1 / 1) {
+	.lake {
+		height: 62svh;
+	}
+	.forest {
+		background-position: 18% center;
+	}
+}
+
+/* Each layer has a single direction of travel. Only scrolling back reverses it. */
 @media (prefers-reduced-motion: no-preference) {
-	.alpine :is(.sky, .ridge, .sunrise, .mist, .moon, .sun-disc) {
-		animation: var(--scene) 1s ease-in-out both paused;
+	.alpine
+		:is(.sky, .moon, .sunrise, .ridge, .mist, .forest, .valley-fog, .lake) {
+		animation: var(--scene) 1s linear both paused;
 		animation-delay: calc(-1s * var(--travel, 0));
-	}
-	.moon {
-		--scene: moonset;
-	}
-	.sun-disc {
-		--scene: daybreak;
 	}
 	.sky {
 		--scene: nightfall;
 	}
-	.distant {
-		--scene: horizon;
+	.moon {
+		--scene: moonset;
 	}
 	.sunrise {
 		--scene: afterglow;
+	}
+	.distant {
+		--scene: horizon;
 	}
 	.west {
 		--scene: west-summit;
@@ -151,14 +180,24 @@
 	.east {
 		--scene: east-summit;
 	}
-	.mist {
-		--scene: clouds;
-	}
 	.near {
 		--scene: foothills;
 	}
+	.mist {
+		--scene: clouds;
+	}
+	.forest {
+		--scene: treeline;
+	}
+	.valley-fog {
+		--scene: fog-bank;
+	}
+	.lake {
+		--scene: lakeshore;
+	}
 	@supports (animation-timeline: scroll(root block)) {
-		.alpine :is(.sky, .ridge, .sunrise, .mist, .moon, .sun-disc) {
+		.alpine
+			:is(.sky, .moon, .sunrise, .ridge, .mist, .forest, .valley-fog, .lake) {
 			animation-delay: 0s;
 			animation-play-state: running;
 			animation-duration: auto;
@@ -166,87 +205,64 @@
 		}
 	}
 }
+@keyframes nightfall {
+	0% {
+		opacity: 1;
+	}
+	20% {
+		opacity: 0.32;
+	}
+	40%,
+	100% {
+		opacity: 0;
+	}
+}
 @keyframes moonset {
 	0% {
 		transform: translate(0, 0);
 		opacity: 1;
 	}
-	16%,
+	18%,
 	100% {
-		transform: translate(6vw, 43svh);
+		transform: translate(6vw, 39svh);
 		opacity: 0;
-	}
-}
-@keyframes daybreak {
-	0%,
-	88% {
-		opacity: 0;
-		transform: translateY(85%);
-	}
-	100% {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
-@keyframes nightfall {
-	0% {
-		opacity: 1;
-	}
-	13%,
-	88% {
-		opacity: 0.22;
-	}
-	100% {
-		opacity: 0.8;
 	}
 }
 @keyframes afterglow {
 	0% {
 		opacity: 1;
 	}
-	12%,
-	90% {
-		opacity: 0.04;
-	}
+	15%,
 	100% {
-		opacity: 1;
+		opacity: 0;
 	}
 }
 @keyframes horizon {
 	0% {
 		opacity: 0.95;
 	}
-	13%,
-	88% {
-		opacity: 0.09;
-		transform: translateY(12px);
+	18% {
+		opacity: 0.22;
+		transform: translateY(-3%);
 	}
+	40%,
 	100% {
-		opacity: 1;
+		opacity: 0;
+		transform: translateY(-7%);
 	}
 }
 @keyframes west-summit {
 	0% {
 		opacity: 1;
 	}
-	21% {
-		opacity: 0.14;
-		transform: translate(-.85%, 24px);
+	16% {
+		opacity: 0.17;
+		transform: translate(-2%, -6%);
 	}
-	48% {
-		opacity: 0.42;
-		transform: translate(-.35%, 16px);
-	}
-	69% {
-		opacity: 0.12;
-		transform: translate(-.6%, 32px);
-	}
-	86% {
-		opacity: 0.21;
-		transform: translate(-.65%, 24px);
-	}
+	33%,
 	100% {
-		opacity: 1;
+		opacity: 0;
+		transform: translate(-4%, -13%);
 	}
 }
 @keyframes east-summit {
@@ -254,68 +270,116 @@
 		opacity: 1;
 	}
 	22% {
-		opacity: 0.47;
-		transform: translate(.4%, 16px);
+		opacity: 0.39;
+		transform: translate(2.5%, -7%);
 	}
-	43% {
-		opacity: 0.27;
-		transform: translate(.7%, 26px);
-	}
-	67% {
-		opacity: 0.45;
-		transform: translate(.8%, 12px);
-	}
-	83% {
-		opacity: 0.12;
-		transform: translate(.6%, 32px);
-	}
+	42%,
 	100% {
-		opacity: 1;
+		opacity: 0;
+		transform: translate(5%, -14%);
 	}
 }
 @keyframes clouds {
 	0% {
 		opacity: 0.86;
 	}
-	20% {
-		opacity: 0.1;
-		transform: translateX(4%);
+	18% {
+		opacity: 0.32;
+		transform: translate(4%, -6%);
 	}
-	55% {
-		opacity: 0.3;
-		transform: translateX(-3%);
-	}
-	86% {
-		opacity: 0.08;
-		transform: translateX(2%);
-	}
+	37%,
 	100% {
-		opacity: 0.76;
+		opacity: 0;
+		transform: translate(9%, -15%);
 	}
 }
 @keyframes foothills {
 	0% {
 		opacity: 1;
 	}
-	19% {
-		opacity: 0.14;
-		transform: translateY(56px);
+	13% {
+		opacity: 0.39;
+		transform: translateY(-8%);
 	}
-	45% {
-		opacity: 0.42;
-		transform: translateY(27px);
+	26%,
+	100% {
+		opacity: 0;
+		transform: translateY(-16%);
 	}
-	79% {
-		opacity: 0.1;
-		transform: translateY(48px);
+}
+@keyframes treeline {
+	0%,
+	16% {
+		opacity: 0;
+		transform: translateY(45%);
 	}
+	35% {
+		opacity: 0.72;
+		transform: translateY(23%);
+	}
+	56% {
+		opacity: 0.6;
+		transform: translateY(-1%);
+	}
+	73% {
+		opacity: 0.44;
+		transform: translateY(-21%);
+	}
+	90%,
+	100% {
+		opacity: 0;
+		transform: translateY(-41%);
+	}
+}
+@keyframes fog-bank {
+	0%,
+	22% {
+		opacity: 0;
+		transform: translate(-6%, 40%);
+	}
+	51% {
+		opacity: 0.72;
+		transform: translate(0, -8%);
+	}
+	80%,
+	100% {
+		opacity: 0;
+		transform: translate(6%, -56%);
+	}
+}
+@keyframes lakeshore {
+	0%,
+	68% {
+		opacity: 0;
+		transform: translateY(26%);
+	}
+	82% {
+		opacity: 0.38;
+		transform: translateY(12%);
+	}
+	93%,
 	100% {
 		opacity: 1;
+		transform: translateY(0);
 	}
 }
 @media (prefers-reduced-motion: reduce) {
 	.alpine {
 		position: absolute;
+	}
+	.sky {
 		height: 100svh;
+	}
+	.panorama {
+		bottom: auto;
+		top: max(0px, 100svh - var(--depth));
+	}
+	.forest,
+	.valley-fog {
+		display: none;
+	}
+	.lake {
+		bottom: min(18svh, 200px);
+		opacity: 1;
 	}
 }

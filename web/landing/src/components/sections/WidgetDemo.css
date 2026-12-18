@@ -1,5 +1,5 @@
 .demo {
-	background: #101a2b42;
+	background: #101a2b;
 	box-shadow: 0 28px 90px #0003;
 	border: 1px solid var(--line);
 	border-radius: 24px;
@@ -58,7 +58,10 @@
 	display: grid;
 	place-items: center;
 	height: 455px;
-	background: radial-gradient(#adcbff28 0.7px, transparent 1px) 0 0 / 18px 18px;
+	background:
+		radial-gradient(#adcbff28 0.7px, transparent 1px) 0 0 / 18px 18px,
+		radial-gradient(ellipse at 50% 55%, #182c49, transparent 70%),
+		#0a1425;
 	overflow: hidden;
 }
 .demo-stage iframe {
@@ -141,7 +144,7 @@
 .studio {
 	display: grid;
 	grid-template-columns: minmax(190px, 23%) minmax(0, 1fr);
-	background: radial-gradient(ellipse at 75% 85%, #79b6ff1c, transparent 60%);
+	background: #0a1425;
 }
 .dock {
 	display: flex;
@@ -150,7 +153,7 @@
 	gap: 8px;
 	padding: 18px;
 	border-inline-end: 1px solid #c2dfff20;
-	background: #0b1628bc;
+	background: #0b1628;
 }
 .dock button {
 	display: flex;

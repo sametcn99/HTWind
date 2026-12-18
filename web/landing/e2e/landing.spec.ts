@@ -487,47 +487,129 @@ test.describe("Alpine scenery", () => {
 		);
 	}
 
-	test("the ridges move independently without zoom and reassemble at sunrise", async ({
+	test("the descent moves from peaks through forest to lake without repeating", async ({
 		page,
 	}) => {
 		await page.emulateMedia({ reducedMotion: "no-preference" });
 		await page.goto("/en/");
-		const scene = page.locator(".panorama");
-		const ridges = scene.locator(".ridge");
+		const ridges = page.locator(".ridge");
 		await expect(ridges).toHaveCount(4);
+		const scene = page.locator(".panorama");
 		const start = await scene.boundingBox();
-		const offsets = () =>
-			ridges.evaluateAll((layers) =>
-				layers.map((layer) => {
-					const matrix = new DOMMatrix(getComputedStyle(layer).transform);
-					return [matrix.a, matrix.d, Math.round(matrix.m42)];
+		const forest = page.locator(".forest");
+		const lake = page.locator(".lake");
+		await expect(page.locator(".moon")).toHaveCSS("opacity", "1");
+		await expect(forest).toHaveCSS("opacity", "0");
+		await expect(lake).toHaveCSS("opacity", "0");
+		const layers = page.locator(".ridge,.forest,.valley-fog,.lake");
+		const readPositions = () =>
+			layers.evaluateAll((items) =>
+				items.map((el) => {
+					const style = getComputedStyle(el);
+					const matrix = new DOMMatrix(style.transform);
+					return {
+						y: matrix.m42,
+						zoom: matrix.a,
+						opacity: Number(style.opacity),
+					};
 				}),
 			);
-		const aligned = Array(4).fill([1, 1, 0]);
-		await expect.poll(offsets).toEqual(aligned);
-		await expect(page.locator(".moon")).toHaveCSS("opacity", "1");
-		await expect(page.locator(".sun-disc")).toHaveCSS("opacity", "0");
-		for (const [progress, pixels] of [
-			[0.19, 56],
-			[0.45, 27],
-			[0.79, 48],
-		]) {
+		let previous = await readPositions();
+		for (const progress of [0.12, 0.25, 0.45, 0.62, 0.78, 0.91]) {
 			await scrollToProgress(page, progress);
-			await expect.poll(async () => (await offsets())[3][2]).toBe(pixels);
-			const values = await offsets();
-			expect(values[0][2]).toBeLessThan(values[3][2]);
-			expect(values[1][2]).not.toBe(values[2][2]);
-			for (const [scaleX, scaleY] of values)
-				expect([scaleX, scaleY]).toEqual([1, 1]);
+			await expect
+				.poll(async () =>
+					(await readPositions()).some((layer, i) => layer.y < previous[i].y),
+				)
+				.toBe(true);
+			const current = await readPositions();
+			for (const [i, layer] of current.entries()) {
+				expect(layer.y).toBeLessThanOrEqual(previous[i].y);
+				expect(layer.zoom).toBe(1);
+				if (i < 4)
+					expect(layer.opacity).toBeLessThanOrEqual(previous[i].opacity);
+			}
+			if (progress === 0.12) expect(current[3].y).toBeLessThan(current[0].y);
+			if (progress === 0.45) {
+				expect(current.slice(0, 4).every((layer) => layer.opacity === 0)).toBe(
+					true,
+				);
+				expect(current[4].opacity).toBeGreaterThan(0.5);
+			}
 			expect(await scene.boundingBox()).toEqual(start);
+			previous = current;
 		}
 		await scrollToProgress(page, 1);
-		await expect.poll(offsets).toEqual(aligned);
-		await expect(page.locator(".sun-disc")).toHaveCSS("opacity", "1");
-		await expect(page.locator(".moon")).toHaveCSS("opacity", "0");
+		await expect(forest).toHaveCSS("opacity", "0");
+		await expect(lake).toHaveCSS("opacity", "1");
 		await scrollToProgress(page, 0);
 		await expect(page.locator(".moon")).toHaveCSS("opacity", "1");
-		await expect.poll(offsets).toEqual(aligned);
+		await expect(lake).toHaveCSS("opacity", "0");
+	});
+
+	test("the community scene fills the screen before the footer slides in", async ({
+		page,
+	}) => {
+		await page.emulateMedia({ reducedMotion: "no-preference" });
+		await page.goto("/en/");
+		await page.evaluate(() => document.fonts.ready);
+		for (const [width, height] of [
+			[1440, 925],
+			[390, 844],
+		]) {
+			await page.setViewportSize({ width, height });
+			const scene = page.locator(".community");
+			const footer = page.locator(".site-footer");
+			const sheet = page.locator(".footer-sheet");
+			await page.locator(".closing").evaluate((el) =>
+				scrollTo({
+					top: el.getBoundingClientRect().top + scrollY,
+					behavior: "instant",
+				}),
+			);
+			await expect(scene).toBeInViewport({ ratio: 0.99 });
+			expect((await scene.boundingBox())?.height).toBeGreaterThanOrEqual(
+				height,
+			);
+			await expect(footer).not.toBeInViewport();
+			await expect(page.locator("#questions")).not.toBeInViewport();
+			await footer.evaluate((el) =>
+				scrollBy({
+					top:
+						el.getBoundingClientRect().top - innerHeight + el.clientHeight / 2,
+					behavior: "instant",
+				}),
+			);
+			await expect(sheet).toBeInViewport();
+			const y = async () => (await sheet.boundingBox())?.y ?? 0;
+			const midway = await y();
+			await scrollToProgress(page, 1);
+			await expect(sheet).toBeInViewport({ ratio: 0.99 });
+			expect(await y()).toBeLessThan(midway);
+			await expect(page.locator(".community .get-app")).toBeInViewport();
+		}
+	});
+
+	test("the demo canvas remains opaque over the landscape", async ({
+		page,
+	}) => {
+		await page.emulateMedia({ reducedMotion: "no-preference" });
+		await page.goto("/en/");
+		const canvas = page.locator(".demo-stage");
+		await canvas.evaluate((el) =>
+			el.scrollIntoView({ behavior: "instant", block: "center" }),
+		);
+		await expect(
+			page.frameLocator(".demo iframe").locator("#time"),
+		).toBeVisible();
+		const box = await canvas.boundingBox();
+		if (!box) throw Error("Missing demo canvas");
+		const clip = { x: box.x + 10, y: box.y + 10, width: 120, height: 100 };
+		const before = await page.screenshot({ clip });
+		await page.locator(".alpine").evaluate((el) => {
+			el.style.visibility = "hidden";
+		});
+		expect((await page.screenshot({ clip })).equals(before)).toBe(true);
 	});
 
 	test("reduced motion disables landscape animations on mobile", async ({
@@ -542,7 +624,7 @@ test.describe("Alpine scenery", () => {
 		);
 		await scrollToProgress(page, 0.45);
 		for (const layer of await page
-			.locator(".ridge,.mist,.moon,.sun-disc")
+			.locator(".ridge,.mist,.moon,.forest,.valley-fog,.lake")
 			.all()) {
 			await expect(layer).toHaveCSS("animation-name", "none");
 			await expect(layer).toHaveCSS("transform", "none");
