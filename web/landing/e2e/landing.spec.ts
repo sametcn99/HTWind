@@ -461,51 +461,65 @@ test.describe("Alpine scenery", () => {
 			progress,
 		);
 	}
-	const displacement = (page: Page) =>
+
+	const brightness = (page: Page) =>
 		page
-			.locator(".facet")
+			.locator(".lights")
 			.evaluateAll((items) =>
-				items.map((el) =>
-					Math.round(new DOMMatrix(getComputedStyle(el).transform).m42),
-				),
+				items.map((el) => Number(getComputedStyle(el).opacity)),
 			);
 
-	test("the panorama separates, reverses, and rejoins at both ends", async ({
+	test("the sky lights up in stages without moving or scaling the scenery", async ({
 		page,
 	}) => {
 		await page.emulateMedia({ reducedMotion: "no-preference" });
 		await page.goto("/en/");
-		await expect(page.locator(".facet")).toHaveCount(7);
-		const aligned = Array(7).fill(0);
-		await expect.poll(() => displacement(page)).toEqual(aligned);
-		for (const progress of [0.1, 0.43, 0.78, 0.91]) {
+		const mountains = page.locator(".mountains");
+		await expect(mountains).toBeVisible();
+		const horizon = await mountains.boundingBox();
+		const initial = await brightness(page);
+		for (const [progress, region] of [
+			[0.2, 0],
+			[0.52, 1],
+			[0.85, 2],
+			[1, 2],
+			[0.2, 0],
+		]) {
 			await scrollToProgress(page, progress);
 			await expect
 				.poll(async () => {
-					const [a, b] = await displacement(page);
-					return a * b;
+					const values = await brightness(page);
+					return values.indexOf(Math.max(...values));
 				})
-				.toBeLessThan(0);
+				.toBe(region);
+			await expect(mountains).toHaveCSS("transform", "none");
+			expect(await mountains.boundingBox()).toEqual(horizon);
+			await expect(page.locator(".lights").nth(region)).toHaveCSS(
+				"transform",
+				"none",
+			);
 		}
-		await scrollToProgress(page, 1);
-		await expect.poll(() => displacement(page)).toEqual(aligned);
-		await scrollToProgress(page, 0.1);
-		await expect
-			.poll(async () => (await displacement(page))[0])
-			.toBeLessThan(-20);
 		await scrollToProgress(page, 0);
-		await expect.poll(() => displacement(page)).toEqual(aligned);
+		await expect.poll(() => brightness(page)).toEqual(initial);
 	});
 
-	test("reduced motion keeps the panorama static on mobile", async ({
+	test("reduced motion keeps the lighting static on mobile", async ({
 		page,
 	}) => {
 		await page.setViewportSize({ width: 390, height: 844 });
 		await page.emulateMedia({ reducedMotion: "reduce" });
 		await page.goto("/tr/");
-		await expect(page.locator(".panorama")).toHaveCSS("animation-name", "none");
-		await scrollToProgress(page, 0.43);
-		await expect(page.locator(".facet").first()).toHaveCSS("transform", "none");
+		await expect(page.locator(".mountains")).toHaveCSS(
+			"animation-name",
+			"none",
+		);
+		const initial = await brightness(page);
+		await scrollToProgress(page, 0.52);
+		await expect(page.locator(".lights").first()).toHaveCSS(
+			"animation-name",
+			"none",
+		);
+		expect(await brightness(page)).toEqual(initial);
 		await expect(page.locator(".alpine")).toHaveAttribute(
 			"aria-hidden",
 			"true",
