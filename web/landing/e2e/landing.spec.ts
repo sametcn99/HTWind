@@ -547,6 +547,102 @@ test.describe("Alpine scenery", () => {
 		await expect(lake).toHaveCSS("opacity", "0");
 	});
 
+	test("the pines part and meet again at a different height on desktop and mobile", async ({
+		page,
+	}) => {
+		await page.emulateMedia({ reducedMotion: "no-preference" });
+		await page.goto("/en/");
+		await page.evaluate(() => document.fonts.ready);
+		const valley = page.locator(".woodland");
+		const at = (progress: number) =>
+			valley.evaluate(async (element, fraction) => {
+				const box = element.getBoundingClientRect();
+				scrollBy({
+					top: box.top - innerHeight + fraction * (innerHeight + box.height),
+					behavior: "instant",
+				});
+				await new Promise<void>((resolve) =>
+					requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+				);
+				return Array.from(document.querySelectorAll(".pine"), (pine) => {
+					const { x, y, width } = pine.getBoundingClientRect();
+					return {
+						x,
+						y,
+						width,
+						opacity: Number(getComputedStyle(pine).opacity),
+					};
+				});
+			}, progress);
+
+		for (const [width, height] of [
+			[1440, 925],
+			[390, 844],
+		]) {
+			await page.setViewportSize({ width, height });
+			const entering = await at(0.2);
+			const open = await at(0.47);
+			const closing = await at(0.72);
+			expect(open[0].x).toBeLessThan(
+				Math.min(entering[0].x, closing[0].x) - width * 0.07,
+			);
+			expect(open[1].x).toBeGreaterThan(
+				Math.max(entering[1].x, closing[1].x) + width * 0.07,
+			);
+			for (const [i, tree] of open.entries()) {
+				expect(tree.opacity).toBeGreaterThan(0.9);
+				expect(tree.y).toBeLessThan(entering[i].y);
+				expect(tree.y).toBeGreaterThan(closing[i].y);
+				expect(tree.width).toEqual(entering[i].width);
+				expect(tree.width).toEqual(closing[i].width);
+			}
+			expect(await at(0.47)).toEqual(open);
+		}
+	});
+
+	test("section entrances follow the viewport and settle before interaction", async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width: 1440, height: 925 });
+		await page.emulateMedia({ reducedMotion: "no-preference" });
+		await page.goto("/en/");
+		await page.evaluate(() => document.fonts.ready);
+		const sample = (selector: string, visible: number) =>
+			page
+				.locator(selector)
+				.first()
+				.evaluate(async (element, ratio) => {
+					let top = 0;
+					for (
+						let node: HTMLElement | null = element as HTMLElement;
+						node;
+						node = node.offsetParent as HTMLElement | null
+					)
+						top += node.offsetTop;
+					scrollTo({
+						top: top - innerHeight * (1 - ratio),
+						behavior: "instant",
+					});
+					await new Promise<void>((resolve) =>
+						requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+					);
+					const style = getComputedStyle(element);
+					const [x, y = 0] = style.translate.split(" ").map(Number.parseFloat);
+					return { x, y, opacity: Number(style.opacity), clip: style.clipPath };
+				}, visible);
+
+		expect((await sample(".showcase .section-intro", 0.15)).x).toBeLessThan(0);
+		expect((await sample(".gallery-frame", 0.15)).x).toBeGreaterThan(0);
+		const rising = await sample(".demo", 0.15);
+		expect(rising.y).toBeGreaterThan(25);
+		expect(rising.opacity).toBe(1);
+		expect((await sample(".demo", 0.8)).y).toBe(0);
+		const editor = await sample(".code-panel", 0.15);
+		expect(editor.clip).not.toEqual((await sample(".code-panel", 0.8)).clip);
+		expect((await sample(".faq-list summary", 0.1)).x).toBeGreaterThan(0);
+		expect((await sample(".faq-list summary", 0.5)).x).toBe(0);
+	});
+
 	test("the community scene fills the screen before the footer slides in", async ({
 		page,
 	}) => {
@@ -624,7 +720,9 @@ test.describe("Alpine scenery", () => {
 		);
 		await scrollToProgress(page, 0.45);
 		for (const layer of await page
-			.locator(".ridge,.mist,.moon,.forest,.valley-fog,.lake")
+			.locator(
+				".ridge,.mist,.moon,.forest,.hillside,.pine,.valley-fog,.lake,.gallery-frame,.demo,.capability-list article,.code-panel,.faq-list summary",
+			)
 			.all()) {
 			await expect(layer).toHaveCSS("animation-name", "none");
 			await expect(layer).toHaveCSS("transform", "none");

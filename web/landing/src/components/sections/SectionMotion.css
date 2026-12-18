@@ -1,0 +1,166 @@
+/* Tie each entrance to its own untransformed layout box. Controls are in
+   their final position before they reach the middle of the viewport. */
+@media (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) {
+		.product-facts,
+		.showcase .section-intro,
+		.gallery-frame,
+		.widgets-section .section-intro,
+		.demo,
+		.dock button,
+		.capability-list article,
+		.builder-copy,
+		.code-panel,
+		.faq-section h2,
+		.faq-list summary,
+		.community h2 {
+			animation: var(--entrance, settle) cubic-bezier(0.2, 0.55, 0.4, 1) both;
+			animation-timeline: view();
+			animation-range: cover var(--start, 0%) cover var(--end, 28%);
+		}
+
+		/* The two sides of the library meet above the valley. */
+		.product-facts {
+			--entrance: lift;
+			--rise: 42%;
+		}
+		.showcase .section-intro {
+			--slide: -4vw;
+		}
+		.gallery-frame {
+			--slide: 4vw;
+			--rise: 6svh;
+			--end: 34%;
+		}
+		:dir(rtl) .showcase .section-intro {
+			--slide: 4vw;
+		}
+		:dir(rtl) .gallery-frame {
+			--slide: -4vw;
+		}
+
+		/* Open the title from the middle as the solid demo rises between the trees. */
+		.widgets-section .section-intro {
+			--entrance: part;
+			--end: 25%;
+			animation-timing-function: ease-in-out;
+		}
+		.demo {
+			--entrance: lift;
+			--rise: min(120px, 14svh);
+			--end: 33%;
+		}
+		.dock button {
+			--entrance: settle;
+			--slide: -18px;
+			--rise: 0px;
+			--end: 24%;
+		}
+
+		.capability-list article {
+			--rise: 62px;
+			--end: 31%;
+		}
+		@media (min-width: 801px) {
+			.capability-list article:nth-child(2) {
+				--start: 5%;
+				--end: 36%;
+			}
+			.capability-list article:nth-child(3) {
+				--start: 10%;
+				--end: 41%;
+			}
+			.faq-section > div:first-child {
+				position: sticky;
+				top: 14svh;
+			}
+		}
+		.capability-list article::before,
+		.faq-list details::after {
+			animation: draw-rule linear both;
+			animation-timeline: view();
+			animation-range: cover 5% cover 32%;
+		}
+
+		/* The editor opens from the gutter. The FAQ stays anchored on the left. */
+		.builder-copy {
+			--rise: 7svh;
+		}
+		.code-panel {
+			--entrance: open-editor;
+			--end: 35%;
+			animation-timing-function: ease-in-out;
+		}
+		.faq-section h2 {
+			--rise: 32px;
+		}
+		.faq-list summary {
+			--slide: 24px;
+			--rise: 0px;
+			--end: 24%;
+		}
+		.community h2 {
+			--entrance: lift;
+			--rise: 16%;
+		}
+
+		:is(
+				.showcase .section-intro,
+				.gallery-frame,
+				.demo,
+				.builder-copy,
+				.code-panel
+			):has(:focus-visible),
+		.dock button:focus-visible,
+		.faq-list summary:focus-visible {
+			animation: none;
+		}
+	}
+}
+
+@keyframes lift {
+	from {
+		translate: 0 var(--rise);
+	}
+	to {
+		translate: 0 0;
+	}
+}
+@keyframes settle {
+	from {
+		translate: var(--slide, 0px) var(--rise, 24px);
+		opacity: 0.25;
+	}
+	to {
+		translate: 0 0;
+		opacity: 1;
+	}
+}
+@keyframes part {
+	from {
+		clip-path: inset(0 48%);
+		opacity: 0.3;
+	}
+	to {
+		clip-path: inset(-10% -5%);
+		opacity: 1;
+	}
+}
+@keyframes open-editor {
+	from {
+		clip-path: inset(0 78% 0 0 round 21px);
+		translate: 0 4svh;
+	}
+	to {
+		clip-path: inset(-80px round 21px);
+		translate: 0 0;
+	}
+}
+@keyframes draw-rule {
+	from {
+		scale: 0 1;
+	}
+	to {
+		scale: 1 1;
+	}
+}

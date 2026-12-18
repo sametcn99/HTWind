@@ -3,7 +3,7 @@
 	box-shadow: 0 28px 90px #0003;
 	border: 1px solid var(--line);
 	border-radius: 24px;
-	overflow: hidden;
+	overflow: clip;
 }
 .demo-toolbar,
 .demo-picker,

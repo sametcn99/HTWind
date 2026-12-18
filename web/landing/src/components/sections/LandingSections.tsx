@@ -15,6 +15,7 @@ import { interpolate } from "../../i18n/interpolate";
 import { useLocale } from "../../i18n/LocaleContext";
 import { FileActions } from "../FileActions";
 import { WidgetDemo } from "./WidgetDemo";
+import "./SectionMotion.css";
 
 function Chapter({ number, children }: { number: string; children: string }) {
 	return (

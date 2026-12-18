@@ -120,8 +120,10 @@ function App() {
 					/>
 					<ProductFacts />
 					<AppShowcase onSelectImage={setSelectedImage} />
-					<WidgetCollection />
-					<BuilderSection openDocs={openDocs} />
+					<div className="woodland">
+						<WidgetCollection />
+						<BuilderSection openDocs={openDocs} />
+					</div>
 					<FaqSection />
 				</main>
 				<Footer openDownloads={openDownloads} />

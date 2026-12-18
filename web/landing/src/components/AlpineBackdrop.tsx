@@ -5,7 +5,13 @@ export function AlpineBackdrop() {
 	const backdrop = useRef<HTMLDivElement>(null);
 	useEffect(() => {
 		const node = backdrop.current;
-		if (!node || CSS.supports("animation-timeline: scroll(root block)")) return;
+		if (
+			!node ||
+			(CSS.supports("animation-timeline: scroll(root block)") &&
+				CSS.supports("timeline-scope: --valley"))
+		)
+			return;
+		const woodland = document.querySelector(".woodland");
 		// Browsers without native scroll timelines scrub the same paused CSS keyframes.
 		const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
 		let frame = 0;
@@ -15,13 +21,24 @@ export function AlpineBackdrop() {
 				document.documentElement.scrollHeight - window.innerHeight;
 			const progress =
 				distance > 0 ? Math.max(0, Math.min(1, window.scrollY / distance)) : 0;
+			const bounds = woodland?.getBoundingClientRect();
 			node?.style.setProperty("--travel", String(progress));
+			if (bounds) {
+				const valley =
+					(window.innerHeight - bounds.top) /
+					(window.innerHeight + bounds.height);
+				node?.style.setProperty(
+					"--valley-travel",
+					String(Math.max(0, Math.min(1, valley))),
+				);
+			}
 		}
 		function schedule() {
 			if (motion.matches && !frame) frame = requestAnimationFrame(update);
 		}
 		const resize = new ResizeObserver(schedule);
 		resize.observe(document.body);
+		if (woodland) resize.observe(woodland);
 		window.addEventListener("scroll", schedule, { passive: true });
 		window.addEventListener("resize", schedule);
 		motion.addEventListener("change", schedule);
@@ -85,7 +102,10 @@ export function AlpineBackdrop() {
 				<div className="ridge near" />
 			</div>
 			<div className="forest" />
+			<div className="hillside" />
 			<div className="valley-fog" />
+			<div className="pine pine-left" />
+			<div className="pine pine-right" />
 			<div className="lake" />
 		</div>
 	);
