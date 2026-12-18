@@ -1,5 +1,6 @@
 .demo {
-	background: #101a2b55;
+	background: #101a2b42;
+	box-shadow: 0 28px 90px #0003;
 	border: 1px solid var(--line);
 	border-radius: 24px;
 	overflow: hidden;
@@ -57,7 +58,7 @@
 	display: grid;
 	place-items: center;
 	height: 455px;
-	background: linear-gradient(#24519133, #07132322);
+	background: radial-gradient(#adcbff28 0.7px, transparent 1px) 0 0 / 18px 18px;
 	overflow: hidden;
 }
 .demo-stage iframe {
@@ -135,5 +136,74 @@
 	.reader pre {
 		padding: 15px;
 		font-size: 12px;
+	}
+}
+.studio {
+	display: grid;
+	grid-template-columns: minmax(190px, 23%) minmax(0, 1fr);
+	background: radial-gradient(ellipse at 75% 85%, #79b6ff1c, transparent 60%);
+}
+.dock {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 8px;
+	padding: 18px;
+	border-inline-end: 1px solid #c2dfff20;
+	background: #0b1628bc;
+}
+.dock button {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	text-align: start;
+	font-size: 14px;
+	letter-spacing: -0.018em;
+	padding: 16px 14px;
+	color: #c1d1e6;
+	border: 1px solid transparent;
+	border-radius: 12px;
+}
+.dock svg {
+	flex-shrink: 0;
+	color: var(--blue);
+}
+.dock button:nth-child(2) svg {
+	color: #c1a3ff;
+}
+.dock button:nth-child(3) svg {
+	color: #ffadc1;
+}
+.dock button:nth-child(4) svg {
+	color: #ffcf80;
+}
+.dock button:nth-child(5) svg {
+	color: #5ddfc0;
+}
+.dock button:hover {
+	background: #accfff0c;
+}
+.dock button[aria-pressed="true"] {
+	color: white;
+	background: #8dbfff17;
+	border-color: #bddaff28;
+}
+@media (max-width: 850px) {
+	.studio {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.dock {
+		flex-direction: row;
+		border: none;
+		padding: 10px 5px;
+		gap: 3px;
+	}
+	.dock button {
+		padding: 10px 0;
+		justify-content: center;
+		width: min(50px, 15%);
+	}
+	.dock span {
+		display: none;
 	}
 }

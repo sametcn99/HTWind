@@ -1,4 +1,5 @@
 import {
+	ArrowUpRight,
 	BookOpen,
 	CodeXml,
 	Images,
@@ -14,6 +15,15 @@ import { interpolate } from "../../i18n/interpolate";
 import { useLocale } from "../../i18n/LocaleContext";
 import { FileActions } from "../FileActions";
 import { WidgetDemo } from "./WidgetDemo";
+
+function Chapter({ number, children }: { number: string; children: string }) {
+	return (
+		<p className="eyebrow">
+			<span aria-hidden="true">{number}</span>
+			{children}
+		</p>
+	);
+}
 
 const featureIcons = [CodeXml, ShieldCheck, PanelsTopLeft];
 const viewIcons = [LayoutGrid, Images, Settings2];
@@ -59,59 +69,61 @@ export function AppShowcase({
 		>
 			<div className="section-intro">
 				<div>
-					<p className="eyebrow">HTWind</p>
+					<Chapter number="01">{messages.design.navExplore}</Chapter>
 					<h2 id="htwind-overview-heading">{messages.design.appHeading}</h2>
 				</div>
 				<p>{messages.design.appDescription}</p>
+				<div className="showcase-toolbar">
+					<fieldset
+						className="segmented-control"
+						aria-label={messages.design.navExplore}
+					>
+						{labels.map((label, index) => {
+							const Icon = viewIcons[index];
+							return (
+								<button
+									key={label}
+									type="button"
+									aria-pressed={active === index}
+									onClick={() => setActive(index)}
+								>
+									<Icon size={16} />
+									{label}
+									<ArrowUpRight size={15} />
+								</button>
+							);
+						})}
+					</fieldset>
+				</div>
 			</div>
-			<div className="showcase-toolbar">
-				<fieldset
-					className="segmented-control"
-					aria-label={messages.design.navExplore}
-				>
-					{labels.map((label, index) => {
-						const Icon = viewIcons[index];
-						return (
-							<button
-								key={label}
-								type="button"
-								aria-pressed={active === index}
-								onClick={() => setActive(index)}
-							>
-								<Icon size={16} />
-								{label}
-							</button>
-						);
-					})}
-				</fieldset>
-				<span className="mono">Windows · WebView2</span>
-			</div>
-			<div className="showcase-stage">
-				<button
-					className="screenshot-button"
-					type="button"
-					aria-label={interpolate(messages.sections.overview.viewLarger, {
-						alt: screenshot.alt,
-					})}
-					onClick={() => onSelectImage(screenshot)}
-				>
-					<img
-						key={screenshot.src}
-						src={screenshot.src}
-						alt={screenshot.alt}
-						width="1380"
-						height="990"
-						loading="lazy"
-						decoding="async"
-					/>
-					<span className="expand-cue" aria-hidden="true">
-						<Maximize2 size={19} />
-					</span>
-				</button>
-			</div>
-			<div className="showcase-caption">
-				<span>{screenshot.alt}</span>
-				<span>{messages.sections.overview.screenshotHint}</span>
+			<div className="gallery-frame">
+				<div className="showcase-stage">
+					<button
+						className="screenshot-button"
+						type="button"
+						aria-label={interpolate(messages.sections.overview.viewLarger, {
+							alt: screenshot.alt,
+						})}
+						onClick={() => onSelectImage(screenshot)}
+					>
+						<img
+							key={screenshot.src}
+							src={screenshot.src}
+							alt={screenshot.alt}
+							width="1380"
+							height="990"
+							loading="lazy"
+							decoding="async"
+						/>
+						<span className="expand-cue" aria-hidden="true">
+							<Maximize2 size={19} />
+						</span>
+					</button>
+				</div>
+				<div className="showcase-caption">
+					<span>{screenshot.alt}</span>
+					<span>{messages.sections.overview.screenshotHint}</span>
+				</div>
 			</div>
 		</section>
 	);
@@ -126,6 +138,7 @@ export function WidgetCollection() {
 			aria-labelledby="widgets-heading"
 		>
 			<div className="section-intro">
+				<Chapter number="02">{messages.design.navWidgets}</Chapter>
 				<h2 id="widgets-heading">{messages.design.widgetsHeading}</h2>
 			</div>
 			<WidgetDemo />
@@ -148,13 +161,22 @@ export function WidgetCollection() {
 }
 
 const htmlExample = `<style>
-  body { color: #eff4ec; font: 32px system-ui; }
+  :root { color-scheme: dark; }
+  body {
+    background: #101c31;
+    color: #b9ddff;
+    font: 30px system-ui;
+    text-align: center;
+  }
 </style>
 <time id="clock"></time>
 <script>
-  setInterval(() => {
-    document.querySelector("#clock").textContent = new Date().toLocaleTimeString();
-  }, 1000);
+  const clock = document.querySelector("#clock");
+  function tick() {
+    clock.textContent = new Date().toLocaleTimeString();
+  }
+  tick();
+  setInterval(tick, 1000);
 </script>`;
 const manifestExample = JSON.stringify(
 	{
@@ -185,9 +207,21 @@ export function BuilderSection({ openDocs }: { openDocs: () => void }) {
 		>
 			<div className="builder-inner wrap">
 				<div className="builder-copy">
-					<p className="eyebrow">HTML / CSS / JavaScript</p>
+					<Chapter number="03">{messages.design.navBuild}</Chapter>
 					<h2 id="build-heading">{messages.design.buildHeading}</h2>
 					<p>{messages.design.buildDescription}</p>
+					<div className="clock-example">
+						<span>
+							<i className="status-dot" />
+							{messages.design.demo}
+						</span>
+						<iframe
+							sandbox="allow-scripts"
+							loading="lazy"
+							title={messages.design.buildHeading}
+							srcDoc={htmlExample}
+						/>
+					</div>
 					<button
 						type="button"
 						className="button button-docs"
@@ -216,7 +250,23 @@ export function BuilderSection({ openDocs }: { openDocs: () => void }) {
 						</button>
 					</fieldset>
 					<pre key={String(showManifest)}>
-						<code>{showManifest ? manifestExample : htmlExample}</code>
+						<code>
+							{(showManifest ? manifestExample : htmlExample)
+								.split(/("[^"]*"|<\/?\w+|\b(?:const|new|function|1000)\b)/g)
+								.map((part, i) =>
+									i % 2 === 0 ? (
+										part
+									) : (
+										<span
+											// biome-ignore lint/suspicious/noArrayIndexKey: The code samples are immutable.
+											key={i}
+											className={part.startsWith('"') ? "literal" : "keyword"}
+										>
+											{part}
+										</span>
+									),
+								)}
+						</code>
 					</pre>
 					<div className="code-status">
 						<span className="status-dot" />
@@ -242,7 +292,7 @@ export function FaqSection() {
 			aria-labelledby="htwind-faq-heading"
 		>
 			<div>
-				<p className="eyebrow">FAQ</p>
+				<Chapter number="04">{messages.design.navFaq}</Chapter>
 				<h2 id="htwind-faq-heading">{messages.design.faqHeading}</h2>
 			</div>
 			<div className="faq-list">

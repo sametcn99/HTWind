@@ -1,4 +1,15 @@
-import { ChevronLeft, ChevronRight, CodeXml, Play } from "lucide-react";
+import {
+	Activity,
+	AudioLines,
+	ChevronLeft,
+	ChevronRight,
+	ClipboardList,
+	Clock3,
+	CloudSun,
+	CodeXml,
+	Gamepad2,
+	Play,
+} from "lucide-react";
 import { useState } from "react";
 import { useLocale } from "../../i18n/LocaleContext";
 import { FileActions } from "../FileActions";
@@ -9,14 +20,15 @@ const files = import.meta.glob<string>(
 	"../../../../../HTWind/Templates/*.html",
 	{ query: "?raw", import: "default", eager: true },
 );
-const featured = [
-	"clock",
-	"tictactoe",
-	"visualizer",
-	"weather",
-	"system-monitor",
-	"clipboard-studio",
-];
+const shortcuts = new Map([
+	["clock", Clock3],
+	["tictactoe", Gamepad2],
+	["visualizer", AudioLines],
+	["weather", CloudSun],
+	["system-monitor", Activity],
+	["clipboard-studio", ClipboardList],
+]);
+const featured = Array.from(shortcuts.keys());
 function order(name: string) {
 	const index = featured.indexOf(name);
 	return index < 0 ? featured.length : index;
@@ -99,21 +111,45 @@ export function WidgetDemo() {
 					</button>
 				</fieldset>
 			</div>
-			<div className="demo-stage" dir="ltr">
-				{code ? (
-					<pre key={name}>
-						<code>{source}</code>
-					</pre>
-				) : (
-					<iframe
-						key={name}
-						title={title}
-						sandbox="allow-scripts"
-						loading="lazy"
-						srcDoc={preview(source)}
-						className={`demo-${name}`}
-					/>
-				)}
+			<div className="studio">
+				<fieldset className="dock" aria-label={design.navWidgets}>
+					{templates.map((item, i) => {
+						const Icon = shortcuts.get(item.name);
+						if (!Icon) return null;
+						return (
+							<button
+								key={item.name}
+								type="button"
+								title={item.title}
+								aria-label={item.title}
+								aria-pressed={index === i}
+								onClick={() => {
+									setIndex(i);
+									setCode(false);
+								}}
+							>
+								<Icon size={21} />
+								<span>{item.title}</span>
+							</button>
+						);
+					})}
+				</fieldset>
+				<div className="demo-stage" dir="ltr">
+					{code ? (
+						<pre key={name}>
+							<code>{source}</code>
+						</pre>
+					) : (
+						<iframe
+							key={name}
+							title={title}
+							sandbox="allow-scripts"
+							loading="lazy"
+							srcDoc={preview(source)}
+							className={`demo-${name}`}
+						/>
+					)}
+				</div>
 			</div>
 			<div className="demo-status">
 				<span>

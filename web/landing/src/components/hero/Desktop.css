@@ -22,15 +22,15 @@
 	position: relative;
 	z-index: 1;
 	pointer-events: none;
-	border: 1px solid #c7dcff40;
+	border: 1px solid #daedff57;
 	box-shadow:
 		inset 0 1px 1px #ffffff15,
-		0 13px 36px #0c2a5821,
+		0 14px 40px #07142659,
 		0 2px 5px #2b477512;
-	background: linear-gradient(130deg, #20304ac9, #0b1429ca);
+	background: linear-gradient(135deg, #7895c341, #26395942), #0713268c;
 	backdrop-filter: blur(22px) saturate(125%);
 	padding: 1.12em 1.3em;
-	border-radius: 1.45em;
+	border-radius: 1.32em;
 	text-align: left;
 	transition:
 		transform 0.36s var(--ease),
@@ -44,7 +44,7 @@
 	position: absolute;
 	inset: 0;
 	cursor: grab;
-	border-radius: 1.45em;
+	border-radius: 1.32em;
 	touch-action: none;
 }
 .grip:active {
@@ -110,7 +110,7 @@
 .glass span {
 	display: block;
 	font-size: 0.83em;
-	color: #c1d0e7;
+	color: #e0e9fa;
 	letter-spacing: -0.02em;
 	font-weight: 480;
 }
@@ -356,5 +356,58 @@
 	}
 	to {
 		clip-path: inset(0);
+	}
+}
+@media (min-width: 1050px) {
+	.desktop {
+		position: absolute;
+		inset: 0;
+		padding: 0 0 32px;
+		display: grid;
+		grid-template-rows: 1fr auto;
+		pointer-events: none;
+	}
+	.stage {
+		width: min(96%, 1490px);
+		margin: 0 auto;
+		height: auto;
+	}
+	.tile {
+		font-size: clamp(12px, 1.14cqw, 16px);
+		pointer-events: auto;
+	}
+	.weather {
+		--x: 4%;
+		--w: 15%;
+		--y: 13%;
+	}
+	.clock {
+		--x: 76.5%;
+		--w: 17.5%;
+		--y: 26%;
+	}
+	.music {
+		--x: 9%;
+		--w: 20%;
+		--y: 66%;
+	}
+	.stats {
+		--x: 73%;
+		--w: 16%;
+		--y: 69%;
+	}
+	.hint button {
+		pointer-events: auto;
+	}
+	.hint {
+		align-self: end;
+	}
+}
+@media (min-width: 1050px) and (max-width: 1199px) {
+	.music {
+		--x: 2.5%;
+	}
+	.stats {
+		--x: 78%;
 	}
 }

@@ -7,90 +7,158 @@
 	contain: strict;
 	background: var(--page);
 }
-
-.panorama {
-	position: absolute;
-	inset: auto 0 max(0px, 100svh - 960px);
-	height: clamp(540px, 43vw, 760px);
-	width: 100%;
-	margin-inline: auto;
-}
-
-.mountains,
 .sky {
 	position: absolute;
 	inset: 0;
-	width: 100%;
-	height: 100%;
-}
-
-.mountains {
 	background:
-		linear-gradient(
-			var(--page),
-			#0b1731e0 22%,
-			#192e5980 54%,
-			#05122c70 78%,
-			var(--page)
-		),
+		radial-gradient(ellipse at 78% 32%, #4e80aa30, transparent 40%),
+		linear-gradient(#070d1b 0%, #132442 38%, #47749d 70%, #2d486b);
+	mask-image: linear-gradient(black 40%, transparent 98%);
+}
+.sky svg {
+	opacity: 0.56;
+	mask-image: linear-gradient(#0004, black 25%, transparent 65%);
+}
+.moon {
+	position: absolute;
+	top: 18%;
+	right: 22%;
+	width: clamp(27px, 3vw, 52px);
+	aspect-ratio: 1;
+	border-radius: 50%;
+	box-shadow: inset 9px -5px 0 -2px #ffefd5;
+	filter: drop-shadow(0 0 10px #c8ddff88);
+}
+.sun-disc {
+	position: absolute;
+	width: clamp(44px, 5vw, 98px);
+	aspect-ratio: 1;
+	left: 50%;
+	top: 55%;
+	translate: -50% -50%;
+	border-radius: 50%;
+	background: linear-gradient(#fff5cd, #ffb289);
+	box-shadow:
+		0 0 32px 9px #ffaf79ab,
+		0 0 90px 50px #ffab8052;
+	opacity: 0;
+}
+.panorama {
+	position: absolute;
+	width: 104%;
+	left: -2%;
+	height: clamp(500px, min(51vw, 81svh), 1000px);
+	bottom: 0;
+	mask-image: linear-gradient(black 78%, transparent 100%);
+}
+.sunrise,
+.ridge,
+.mist {
+	position: absolute;
+	inset: 0;
+}
+.sunrise {
+	background: radial-gradient(
+		ellipse 70% 29% at 50% 60%,
+		#ffdcbd 0%,
+		#eda19990 28%,
+		#ec9ab631 53%,
+		transparent 96%
+	);
+}
+.ridge {
+	background:
+		linear-gradient(180deg, #a4c9fa00 21%, #1a346745 66%, #0a1835 100%),
 		url(/alpine.webp) center / 100% 100% no-repeat;
-	background-color: #6685bb;
+	background-color: #a3c8ff;
 	background-blend-mode: normal, multiply;
-	opacity: 0.65;
 }
-
-.sky {
-	fill: #f1faff;
+.distant {
+	clip-path: url(#alpine-distant);
 }
-.lights {
-	opacity: 0.48;
+.west {
+	mask-image: linear-gradient(90deg, black 35%, transparent 49%);
+	clip-path: url(#alpine-west);
 }
-.lights > path:last-child {
-	stroke: #cfe9ff;
-	stroke-width: 1.9;
-	stroke-linecap: round;
+.east {
+	mask-image: linear-gradient(270deg, black 35%, transparent 49%);
+	clip-path: url(#alpine-east);
 }
-.lights > path:first-child {
-	opacity: 0.52;
+.mist {
+	background: radial-gradient(
+		ellipse 75% 15% at 50% 71%,
+		#b6d5ffac,
+		transparent
+	);
 }
-@media (max-width: 960px) {
+.near {
+	mask-image: linear-gradient(
+		to right,
+		black 15%,
+		transparent 44% 56%,
+		black 85%
+	);
+	clip-path: url(#alpine-near);
+	background-color: #6188bb;
+}
+@media (max-width: 850px) {
 	.panorama {
-		height: 490px;
-		width: 128%;
-		left: -14%;
+		width: 130%;
+		left: -15%;
+		height: min(560px, 65svh);
+	}
+	.moon {
+		right: 12%;
+		top: 20%;
 	}
 }
-@media (max-width: 700px) {
+@media (max-width: 600px) {
 	.panorama {
-		height: 460px;
-		width: 165%;
-		left: -32.5%;
+		width: 116%;
+		left: -8%;
+		height: clamp(320px, 51svh, 460px);
+	}
+	.moon {
+		right: 6%;
+		top: 27%;
+		box-shadow: inset 6px -4px 0 -2px #ffefd5;
 	}
 }
-@media (min-width: 901px) and (max-height: 820px) {
-	.panorama {
-		height: 490px;
-	}
-}
-/* Keep the horizon stationary. Scroll only changes the light in each part of the sky. */
+/* Parallax is bounded in pixels, independent of the length of the page. */
 @media (prefers-reduced-motion: no-preference) {
-	.mountains,
-	.lights {
-		animation: dusk 1s ease-in-out both paused;
+	.alpine :is(.sky, .ridge, .sunrise, .mist, .moon, .sun-disc) {
+		animation: var(--scene) 1s ease-in-out both paused;
 		animation-delay: calc(-1s * var(--travel, 0));
 	}
-	.west {
-		animation-name: western-light;
+	.moon {
+		--scene: moonset;
 	}
-	.valley {
-		animation-name: valley-light;
+	.sun-disc {
+		--scene: daybreak;
+	}
+	.sky {
+		--scene: nightfall;
+	}
+	.distant {
+		--scene: horizon;
+	}
+	.sunrise {
+		--scene: afterglow;
+	}
+	.west {
+		--scene: west-summit;
 	}
 	.east {
-		animation-name: eastern-light;
+		--scene: east-summit;
+	}
+	.mist {
+		--scene: clouds;
+	}
+	.near {
+		--scene: foothills;
 	}
 	@supports (animation-timeline: scroll(root block)) {
-		.mountains,
-		.lights {
+		.alpine :is(.sky, .ridge, .sunrise, .mist, .moon, .sun-disc) {
 			animation-delay: 0s;
 			animation-play-state: running;
 			animation-duration: auto;
@@ -98,52 +166,156 @@
 		}
 	}
 }
-@keyframes dusk {
+@keyframes moonset {
 	0% {
+		transform: translate(0, 0);
 		opacity: 1;
 	}
 	16%,
-	84% {
-		opacity: 0.5;
-	}
 	100% {
-		opacity: 0.74;
+		transform: translate(6vw, 43svh);
+		opacity: 0;
 	}
 }
-@keyframes western-light {
+@keyframes daybreak {
+	0%,
+	88% {
+		opacity: 0;
+		transform: translateY(85%);
+	}
+	100% {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+@keyframes nightfall {
 	0% {
-		opacity: 0.46;
+		opacity: 1;
+	}
+	13%,
+	88% {
+		opacity: 0.22;
+	}
+	100% {
+		opacity: 0.8;
+	}
+}
+@keyframes afterglow {
+	0% {
+		opacity: 1;
+	}
+	12%,
+	90% {
+		opacity: 0.04;
+	}
+	100% {
+		opacity: 1;
+	}
+}
+@keyframes horizon {
+	0% {
+		opacity: 0.95;
+	}
+	13%,
+	88% {
+		opacity: 0.09;
+		transform: translateY(12px);
+	}
+	100% {
+		opacity: 1;
+	}
+}
+@keyframes west-summit {
+	0% {
+		opacity: 1;
+	}
+	21% {
+		opacity: 0.14;
+		transform: translate(-.85%, 24px);
+	}
+	48% {
+		opacity: 0.42;
+		transform: translate(-.35%, 16px);
+	}
+	69% {
+		opacity: 0.12;
+		transform: translate(-.6%, 32px);
+	}
+	86% {
+		opacity: 0.21;
+		transform: translate(-.65%, 24px);
+	}
+	100% {
+		opacity: 1;
+	}
+}
+@keyframes east-summit {
+	0% {
+		opacity: 1;
+	}
+	22% {
+		opacity: 0.47;
+		transform: translate(.4%, 16px);
+	}
+	43% {
+		opacity: 0.27;
+		transform: translate(.7%, 26px);
+	}
+	67% {
+		opacity: 0.45;
+		transform: translate(.8%, 12px);
+	}
+	83% {
+		opacity: 0.12;
+		transform: translate(.6%, 32px);
+	}
+	100% {
+		opacity: 1;
+	}
+}
+@keyframes clouds {
+	0% {
+		opacity: 0.86;
 	}
 	20% {
-		opacity: 0.92;
+		opacity: 0.1;
+		transform: translateX(4%);
 	}
-	55%,
+	55% {
+		opacity: 0.3;
+		transform: translateX(-3%);
+	}
+	86% {
+		opacity: 0.08;
+		transform: translateX(2%);
+	}
 	100% {
-		opacity: 0.28;
+		opacity: 0.76;
 	}
 }
-@keyframes valley-light {
-	0%,
-	16% {
-		opacity: 0.16;
+@keyframes foothills {
+	0% {
+		opacity: 1;
 	}
-	52% {
-		opacity: 0.68;
+	19% {
+		opacity: 0.14;
+		transform: translateY(56px);
 	}
-	85%,
+	45% {
+		opacity: 0.42;
+		transform: translateY(27px);
+	}
+	79% {
+		opacity: 0.1;
+		transform: translateY(48px);
+	}
 	100% {
-		opacity: 0.21;
+		opacity: 1;
 	}
 }
-@keyframes eastern-light {
-	0%,
-	46% {
-		opacity: 0.32;
-	}
-	85% {
-		opacity: 0.9;
-	}
-	100% {
-		opacity: 0.64;
+@media (prefers-reduced-motion: reduce) {
+	.alpine {
+		position: absolute;
+		height: 100svh;
 	}
 }

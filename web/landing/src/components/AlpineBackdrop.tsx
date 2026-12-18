@@ -36,81 +36,64 @@ export function AlpineBackdrop() {
 	}, []);
 	return (
 		<div ref={backdrop} className="alpine" aria-hidden="true">
-			<div className="panorama">
-				<div className="mountains" />
-				<svg
-					className="sky"
-					viewBox="0 0 1984 794"
-					preserveAspectRatio="none"
-					aria-hidden="true"
-					focusable="false"
-				>
+			<div className="sky">
+				<svg width="100%" height="100%" aria-hidden="true" focusable="false">
 					<defs>
-						<linearGradient id="northern-lights" x1="0" y1="0" x2="0" y2="1">
-							<stop stopColor="#7d6aff" stopOpacity="0" />
-							<stop offset=".64" stopColor="#508aff" stopOpacity=".35" />
-							<stop offset=".93" stopColor="#47dedc" stopOpacity=".68" />
-							<stop offset="1" stopColor="#93ffef" />
-						</linearGradient>
-						<linearGradient id="sky-fade">
-							<stop stopColor="white" stopOpacity="0" />
-							<stop offset=".25" stopColor="white" />
-							<stop offset=".75" stopColor="white" />
-							<stop offset="1" stopColor="white" stopOpacity="0" />
-						</linearGradient>
-						<mask
-							id="ribbon"
-							maskContentUnits="objectBoundingBox"
-							y="-50%"
-							height="200%"
+						<pattern
+							id="stars"
+							width="409"
+							height="237"
+							patternUnits="userSpaceOnUse"
 						>
-							<rect y="-.5" width="1" height="2" fill="url(#sky-fade)" />
-						</mask>
-						<filter id="mist" x="-20%" y="-50%" width="140%" height="200%">
-							<feGaussianBlur stdDeviation="17" />
-						</filter>
-						<radialGradient id="starlight">
-							<stop stopColor="#e8fbff" />
-							<stop offset=".12" stopColor="#8fd7ff" stopOpacity=".68" />
-							<stop offset="1" stopColor="#69b7ff" stopOpacity="0" />
-						</radialGradient>
-						<g id="beacon">
-							<circle r="19" fill="url(#starlight)" />
-							<path d="M0 -12 1 -1 10 0 1 1 0 12 -1 1 -10 0 -1 -1Z" />
-						</g>
+							<path
+								stroke="#d2eaff"
+								strokeWidth="1.4"
+								strokeLinecap="round"
+								d="M8 80h.2m49 44h.1M60 39h.3M197 193h.8M235 36h.3M340 139h.3M321 204h.1M125 121h.3"
+							/>
+							<path
+								stroke="#a7d9ff"
+								strokeWidth=".8"
+								strokeLinecap="round"
+								d="M15 216h1m50 -14h.6M150 7h1M202 68h.8M269 105h1M360 86h1M172 93h1M144 180h1M83 54h1M380 210h1M52 98h1M209 95h1"
+							/>
+						</pattern>
 					</defs>
-					<g className="lights west">
-						<path
-							fill="url(#northern-lights)"
-							filter="url(#mist)"
-							mask="url(#ribbon)"
-							d="M-60 8H800V295C522 278 605 65 337 131S135 118 -60 180Z"
-						/>
-						<use href="#beacon" x="270" y="138" />
-						<path d="M84 112h2m46 83h1m224 -100h1m103 55h2m73 104h2m67 -143h1m82 98h2" />
-					</g>
-					<g className="lights valley">
-						<path
-							fill="url(#northern-lights)"
-							filter="url(#mist)"
-							mask="url(#ribbon)"
-							d="M432 54H1505V183C1194 106 1298 348 921 307S740 250 432 156Z"
-						/>
-						<use href="#beacon" x="821" y="248" />
-						<path d="M664 162h1m93 32h2m92 -67h1m87 127h1m72 -71h2m124 136h2m38 -165h1m121 90h1" />
-					</g>
-					<g className="lights east">
-						<path
-							fill="url(#northern-lights)"
-							filter="url(#mist)"
-							mask="url(#ribbon)"
-							d="M1130 0H2044V94C1681 55 1744 275 1528 229S1326 302 1130 286Z"
-						/>
-						<use href="#beacon" x="1704" y="198" />
-						<path d="M1300 131h2m57 168h1m89 -130h1m75 108h2m87 -173h1m46 50h1m119 -11h2m50 91h1m93 -98h1" />
-					</g>
+					<rect width="100%" height="100%" fill="url(#stars)" />
 				</svg>
+				<div className="moon" />
+			</div>
+			<div className="panorama">
+				<svg width="0" height="0" aria-hidden="true" focusable="false">
+					<defs>
+						{Object.entries(ridges).map(([name, d]) => (
+							<clipPath
+								key={name}
+								id={`alpine-${name}`}
+								clipPathUnits="objectBoundingBox"
+							>
+								<path transform={`scale(${1 / 1984} ${1 / 794})`} d={d} />
+							</clipPath>
+						))}
+					</defs>
+				</svg>
+				<div className="sunrise" />
+				<div className="sun-disc" />
+				<div className="ridge distant" />
+				<div className="ridge west" />
+				<div className="ridge east" />
+				<div className="mist" />
+				<div className="ridge near" />
 			</div>
 		</div>
 	);
 }
+
+// Outlines in the 1984 × 794 source image. Lower edges overlap behind the
+// nearer ranges so each ridge can shift without revealing a straight seam.
+const ridges = {
+	distant: `M0 560 L480 488 640 451 675 435 715 428 734 422 746 425 782 413 790 410 815 420 839 415 850 410 879 425 889 421 912 430 925 430 936 443 974 427 984 437 1002 433 1020 440 1036 433 1048 437 1075 426 1088 429 1110 417 1128 426 1152 425 1176 437 1200 438 1212 447 1225 444 1242 449 1266 443 1313 450 1349 449 1390 454 1430 447 1460 461 1505 439 1984 510 V794 H0Z`,
+	west: `M0 298 L10 287 18 286 28 294 37 286 50 291 68 264 78 259 85 261 100 253 104 245 114 239 129 251 134 245 144 253 150 248 165 255 181 251 201 237 218 220 223 224 235 221 246 210 256 208 271 197 284 207 300 228 327 248 340 246 359 267 369 271 381 287 402 299 414 295 425 310 434 314 443 324 458 320 463 324 475 317 487 337 499 343 510 362 524 377 535 387 550 383 564 399 584 395 603 383 619 406 631 414 642 418 653 414 675 434 696 452 726 459 740 454 755 470 770 463 805 497 828 516 886 540 929 558 983 621 1042 666 1190 794 H0Z`,
+	east: `M1984 384 L1967 385 1945 371 1924 360 1902 360 1874 341 1858 336 1837 318 1823 327 1810 328 1786 322 1773 327 1750 324 1733 311 1719 315 1704 310 1680 332 1666 328 1653 347 1633 362 1610 385 1590 380 1584 384 1576 376 1560 397 1544 415 1531 420 1524 412 1517 419 1504 406 1491 425 1487 416 1463 444 1453 439 1430 456 1411 476 1377 498 1361 489 1353 491 1336 472 1308 506 1289 515 1266 524 1239 546 1234 543 1207 569 1185 578 1164 568 1133 598 1106 605 1084 620 1021 650 954 704 820 794 H1984Z`,
+	near: `M0 427 L19 390 35 356 52 364 84 372 119 388 149 397 169 411 217 425 269 440 304 439 322 430 339 423 371 430 409 435 487 481 536 503 618 549 687 577 750 599 868 653 932 678 1040 704 1181 668 1270 636 1387 570 1447 507 1490 462 1524 476 1547 463 1562 467 1605 446 1643 453 1685 466 1749 446 1815 420 1873 411 1940 404 1984 375 V794H0Z`,
+};

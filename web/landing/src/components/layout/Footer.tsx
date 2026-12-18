@@ -18,15 +18,25 @@ export function Footer({ openDownloads }: { openDownloads: () => void }) {
 						<h2>{messages.design.communityHeading}</h2>
 						<p>{messages.design.communityDescription}</p>
 					</div>
-					<a
-						className="button button-outline"
-						href={GITHUB_DISCUSSIONS_URL}
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						{messages.footer.discussions}
-						<span aria-hidden="true">↗</span>
-					</a>
+					<div className="actions">
+						<button
+							className="button get-app"
+							type="button"
+							onClick={openDownloads}
+							aria-haspopup="dialog"
+						>
+							{messages.design.download} ↓
+						</button>
+						<a
+							className="button button-outline"
+							href={GITHUB_DISCUSSIONS_URL}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							{messages.footer.discussions}
+							<span aria-hidden="true">↗</span>
+						</a>
+					</div>
 				</div>
 				<div className="footer-links">
 					<a

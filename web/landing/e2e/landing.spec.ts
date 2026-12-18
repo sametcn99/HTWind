@@ -241,12 +241,12 @@ test.describe("HTWind landing site", () => {
 		);
 	});
 
-	test("long German, Turkish, and Arabic copy has no horizontal page overflow on mobile and tablet", async ({
+	test("long German, Polish, Turkish, and Arabic copy has no horizontal page overflow on mobile and tablet", async ({
 		page,
 	}) => {
 		for (const width of [320, 390, 768]) {
 			await page.setViewportSize({ width, height: 844 });
-			for (const locale of ["de", "tr", "ar"]) {
+			for (const locale of ["de", "pl", "tr", "ar"]) {
 				await page.goto(`/${locale}/`);
 				const heading = page.locator("h1");
 				await expect(heading).toBeVisible();
@@ -432,6 +432,31 @@ test.describe("Interactive preview", () => {
 		await page.getByRole("button", { name: "Reset layout" }).click();
 		await expect.poll(position).toEqual(start);
 	});
+	test("widgets leave the download button clear on narrow laptops", async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width: 1050, height: 725 });
+		for (const locale of ["en", "uk", "de"]) {
+			await page.locator(".language-select").selectOption(locale);
+			await expect(page.locator("html")).toHaveAttribute("lang", locale);
+			await page.evaluate(() => document.fonts.ready);
+			const overlap = await page
+				.locator(".button-primary")
+				.evaluate((button) => {
+					const box = button.getBoundingClientRect();
+					return [...document.querySelectorAll(".tile")].some((tile) => {
+						const bounds = tile.getBoundingClientRect();
+						return (
+							box.left < bounds.right &&
+							box.right > bounds.left &&
+							box.top < bounds.bottom &&
+							box.bottom > bounds.top
+						);
+					});
+				});
+			expect(overlap, locale).toBe(false);
+		}
+	});
 	test("mobile playback and navigation", async ({ page }) => {
 		await page.setViewportSize({ width: 375, height: 812 });
 		await page.getByRole("button", { name: "Play", exact: true }).click();
@@ -462,67 +487,83 @@ test.describe("Alpine scenery", () => {
 		);
 	}
 
-	const brightness = (page: Page) =>
-		page
-			.locator(".lights")
-			.evaluateAll((items) =>
-				items.map((el) => Number(getComputedStyle(el).opacity)),
-			);
-
-	test("the sky lights up in stages without moving or scaling the scenery", async ({
+	test("the ridges move independently without zoom and reassemble at sunrise", async ({
 		page,
 	}) => {
 		await page.emulateMedia({ reducedMotion: "no-preference" });
 		await page.goto("/en/");
-		const mountains = page.locator(".mountains");
-		await expect(mountains).toBeVisible();
-		const horizon = await mountains.boundingBox();
-		const initial = await brightness(page);
-		for (const [progress, region] of [
-			[0.2, 0],
-			[0.52, 1],
-			[0.85, 2],
-			[1, 2],
-			[0.2, 0],
+		const scene = page.locator(".panorama");
+		const ridges = scene.locator(".ridge");
+		await expect(ridges).toHaveCount(4);
+		const start = await scene.boundingBox();
+		const offsets = () =>
+			ridges.evaluateAll((layers) =>
+				layers.map((layer) => {
+					const matrix = new DOMMatrix(getComputedStyle(layer).transform);
+					return [matrix.a, matrix.d, Math.round(matrix.m42)];
+				}),
+			);
+		const aligned = Array(4).fill([1, 1, 0]);
+		await expect.poll(offsets).toEqual(aligned);
+		await expect(page.locator(".moon")).toHaveCSS("opacity", "1");
+		await expect(page.locator(".sun-disc")).toHaveCSS("opacity", "0");
+		for (const [progress, pixels] of [
+			[0.19, 56],
+			[0.45, 27],
+			[0.79, 48],
 		]) {
 			await scrollToProgress(page, progress);
-			await expect
-				.poll(async () => {
-					const values = await brightness(page);
-					return values.indexOf(Math.max(...values));
-				})
-				.toBe(region);
-			await expect(mountains).toHaveCSS("transform", "none");
-			expect(await mountains.boundingBox()).toEqual(horizon);
-			await expect(page.locator(".lights").nth(region)).toHaveCSS(
-				"transform",
-				"none",
-			);
+			await expect.poll(async () => (await offsets())[3][2]).toBe(pixels);
+			const values = await offsets();
+			expect(values[0][2]).toBeLessThan(values[3][2]);
+			expect(values[1][2]).not.toBe(values[2][2]);
+			for (const [scaleX, scaleY] of values)
+				expect([scaleX, scaleY]).toEqual([1, 1]);
+			expect(await scene.boundingBox()).toEqual(start);
 		}
+		await scrollToProgress(page, 1);
+		await expect.poll(offsets).toEqual(aligned);
+		await expect(page.locator(".sun-disc")).toHaveCSS("opacity", "1");
+		await expect(page.locator(".moon")).toHaveCSS("opacity", "0");
 		await scrollToProgress(page, 0);
-		await expect.poll(() => brightness(page)).toEqual(initial);
+		await expect(page.locator(".moon")).toHaveCSS("opacity", "1");
+		await expect.poll(offsets).toEqual(aligned);
 	});
 
-	test("reduced motion keeps the lighting static on mobile", async ({
+	test("reduced motion disables landscape animations on mobile", async ({
 		page,
 	}) => {
 		await page.setViewportSize({ width: 390, height: 844 });
 		await page.emulateMedia({ reducedMotion: "reduce" });
 		await page.goto("/tr/");
-		await expect(page.locator(".mountains")).toHaveCSS(
-			"animation-name",
-			"none",
-		);
-		const initial = await brightness(page);
-		await scrollToProgress(page, 0.52);
-		await expect(page.locator(".lights").first()).toHaveCSS(
-			"animation-name",
-			"none",
-		);
-		expect(await brightness(page)).toEqual(initial);
 		await expect(page.locator(".alpine")).toHaveAttribute(
 			"aria-hidden",
 			"true",
 		);
+		await scrollToProgress(page, 0.45);
+		for (const layer of await page
+			.locator(".ridge,.mist,.moon,.sun-disc")
+			.all()) {
+			await expect(layer).toHaveCSS("animation-name", "none");
+			await expect(layer).toHaveCSS("transform", "none");
+		}
+	});
+	test("featured widgets and the developer example run on the page", async ({
+		page,
+	}) => {
+		await page.goto("/en/");
+		const dock = page.locator(".dock");
+		await expect(dock.getByRole("button")).toHaveCount(6);
+		await dock.getByRole("button", { name: "Tic Tac Toe" }).click();
+		await expect(
+			page.frameLocator(".demo iframe").locator("#board"),
+		).toBeVisible();
+		await expect(page.locator(".demo-picker select")).toHaveValue("1");
+		await page.locator(".clock-example").scrollIntoViewIfNeeded();
+		await expect(
+			page.frameLocator(".clock-example iframe").locator("time"),
+		).toHaveText(/\d+:\d+:\d+/);
+		await page.locator(".get-app").click();
+		await expect(page.locator(".downloads [download]")).toHaveCount(2);
 	});
 });
