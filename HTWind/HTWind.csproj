@@ -28,7 +28,7 @@
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3800.47" />
     <PackageReference Include="NAudio" Version="2.2.1" />
     <PackageReference Include="System.Diagnostics.PerformanceCounter" Version="11.0.0" />
-    <PackageReference Include="Microsoft.PowerShell.SDK" Version="7.6.9" />
+    <PackageReference Include="Microsoft.PowerShell.SDK" Version="7.6.11" />
     <PackageReference Include="WPF-UI" Version="4.2.0" />
   </ItemGroup>
 
